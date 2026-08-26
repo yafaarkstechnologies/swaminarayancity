@@ -1,0 +1,321 @@
+:root {
+  /* 100-Billion Dubai Developer Editorial Theme */
+  --ink: #04070a;
+  --ink-2: #070c10;
+  --ink-3: #0d141b;
+  --panel: rgba(8, 14, 20, 0.78);
+  --panel-solid: #090f15;
+  --panel-hover: rgba(13, 20, 28, 0.92);
+  --card-bg: rgba(8, 13, 18, 0.72);
+  --card-border: rgba(212, 175, 55, 0.24);
+  --card-border-hover: rgba(212, 175, 55, 0.7);
+  --card-border-active: #d4af37;
+  --line: rgba(212, 175, 55, 0.28);
+  --line-soft: rgba(212, 175, 55, 0.12);
+  
+  /* Imperial Champagne Gold Palette */
+  --gold: #d4af37;
+  --gold-light: #f5e8b7;
+  --gold-champagne: #e8d082;
+  --gold-dark: #987522;
+  --gold-bronze: #785816;
+  --gold-gradient: linear-gradient(135deg, #faebb7 0%, #d4af37 45%, #9d7722 100%);
+  --gold-metallic: linear-gradient(90deg, #d4af37 0%, #fff2be 50%, #d4af37 100%);
+  --gold-glow: 0 0 30px rgba(212, 175, 55, 0.28);
+  --gold-glow-lg: 0 0 50px rgba(212, 175, 55, 0.45);
+  
+  /* Alabaster & Monograph Accents */
+  --ivory: #faf7f0;
+  --muted: #8e9da7;
+  --soft: #e3ebf0;
+  --pure-white: #ffffff;
+  --emerald: #10b981;
+  --shadow-sm: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.65);
+  --max-width: 1280px;
+  --header-height: 86px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ink);
+  color: var(--soft);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--ink);
+  color: var(--soft);
+  overflow-x: hidden;
+  position: relative;
+  letter-spacing: 0.01em;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Luxury Editorial Typography */
+h1, h2, h3, h4, .serif-font {
+  font-family: var(--font-serif), 'Cinzel', 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.editorial-tag {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Animations */
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(212, 175, 55, 0);
+  }
+}
+
+@keyframes goldShine {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Editorial Metallic Gold Gradient Text */
+.gold-text {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Luxury Smoked Glass Panel */
+.glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--gold-glow);
+  transform: translateY(-3px);
+}
+
+/* Editorial Monograph Cards */
+.editorial-card {
+  background: rgba(8, 14, 20, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  opacity: 0.6;
+  transition: width 0.35s ease;
+}
+
+.editorial-card:hover {
+  border-color: var(--card-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--gold-glow);
+}
+
+.editorial-card:hover::after {
+  width: 48px;
+  opacity: 1;
+}
+
+/* Section Container */
+.site-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Section Header Structure */
+.section-header {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 56px;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--pure-white);
+  margin-bottom: 18px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Luxury Primary Button - Dubai Developer Theme */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: var(--gold-gradient);
+  color: #04070a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  box-shadow: 0 4px 25px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gold-glow-lg);
+  color: #020406;
+}
+
+.btn-gold:hover::before {
+  left: 100%;
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button - Hairline Metallic */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: rgba(8, 14, 20, 0.6);
+  border: 1px solid var(--line);
+  color: var(--pure-white);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
+  transition: all 0.28s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.14);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: var(--gold-glow);
+}
+
+/* Minimal Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-3);
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
