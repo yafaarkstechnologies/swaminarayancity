@@ -327,6 +327,10 @@ export default function Hero({
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            width: "max-content",
+            maxWidth: "92vw",
             gap: "8px",
             userSelect: "none",
             pointerEvents: "none",
@@ -335,11 +339,15 @@ export default function Hero({
         >
           <span
             style={{
-              fontSize: "0.72rem",
-              letterSpacing: "0.36em",
+              fontSize: "clamp(0.64rem, 2.4vw, 0.72rem)",
+              letterSpacing: "0.32em",
+              paddingLeft: "0.32em", // Optically centers text by balancing trailing letter-spacing
               textTransform: "uppercase",
               color: "rgba(255, 255, 255, 0.75)",
               fontWeight: 500,
+              textAlign: "center",
+              display: "block",
+              whiteSpace: "nowrap",
               textShadow: "0 2px 12px rgba(0, 0, 0, 0.9)",
             }}
           >
