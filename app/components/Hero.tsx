@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import NextImage from "next/image";
 
 interface HeroProps {
   onOpenEnquireModal: (config?: string) => void;
@@ -28,6 +29,10 @@ export default function Hero({
   const [playState, setPlayState] = useState<"idle" | "playing" | "finished" | "reversing">("idle");
   const [currentFrameNum, setCurrentFrameNum] = useState<number>(1);
   const [, setIsReady] = useState<boolean>(false);
+
+  // Full-screen loading screen with just the logo until all 110 frames are ready
+  const [loadingScreen, setLoadingScreen] = useState<boolean>(true);
+  const [loadingFading, setLoadingFading] = useState<boolean>(false);
 
   // Helper to draw an image centered and scaled to cover the canvas
   const renderFrame = useCallback((frameIdx: number) => {
@@ -90,34 +95,68 @@ export default function Hero({
     renderFrame(currentFrameRef.current);
   }, [renderFrame]);
 
-  // Preload frames
+  // Preload all 110 frames before revealing the page for a seamless experience
   useEffect(() => {
     const images: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
     imagesRef.current = images;
 
-    // Load Frame 1 immediately
-    const firstImg = new Image();
-    firstImg.src = `/motion-hero/scene00001.jpeg`;
-    firstImg.onload = () => {
-      images[0] = firstImg;
+    let loadedCount = 0;
+    let completed = false;
+    const startTime = Date.now();
+    const minBrandDisplayMs = 1200; // Elegant logo presentation duration
+
+    const finishLoading = () => {
+      if (completed) return;
+      completed = true;
       setIsReady(true);
       handleResize();
       renderFrame(0);
+
+      const elapsed = Date.now() - startTime;
+      const remainingDelay = Math.max(0, minBrandDisplayMs - elapsed);
+
+      setTimeout(() => {
+        // Smoothly fade out loading screen
+        setLoadingFading(true);
+        setTimeout(() => {
+          setLoadingScreen(false);
+        }, 750);
+      }, remainingDelay);
     };
 
-    // Preload remaining frames
-    for (let i = 1; i < TOTAL_FRAMES; i++) {
+    const checkProgress = (idx: number) => {
+      loadedCount++;
+      if (idx === 0) {
+        handleResize();
+        renderFrame(0);
+      }
+      if (loadedCount >= TOTAL_FRAMES) {
+        finishLoading();
+      }
+    };
+
+    for (let i = 0; i < TOTAL_FRAMES; i++) {
       const img = new Image();
       const frameNum = String(i + 1).padStart(5, "0");
       img.src = `/motion-hero/scene${frameNum}.jpeg`;
       img.onload = () => {
         images[i] = img;
+        checkProgress(i);
+      };
+      img.onerror = () => {
+        checkProgress(i);
       };
     }
+
+    // Safety timeout in case of slow connection
+    const timeoutId = setTimeout(() => {
+      finishLoading();
+    }, 7500);
 
     window.addEventListener("resize", handleResize);
     window.addEventListener("orientationchange", handleResize);
     return () => {
+      clearTimeout(timeoutId);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("orientationchange", handleResize);
     };
@@ -288,6 +327,45 @@ export default function Hero({
         cursor: playState === "idle" ? "pointer" : "default",
       }}
     >
+      {/* Full-Screen Luxury Loading Screen with just the logo */}
+      {loadingScreen && (
+        <div
+          id="initial-loader"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 99999,
+            backgroundColor: "#04070a",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            opacity: loadingFading ? 0 : 1,
+            transition: "opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1)",
+            pointerEvents: loadingFading ? "none" : "auto",
+            userSelect: "none",
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              width: "clamp(220px, 45vw, 320px)",
+              height: "clamp(65px, 14vw, 95px)",
+              animation: "loaderLogoBreath 2.2s ease-in-out infinite",
+            }}
+          >
+            <NextImage
+              src="/logo.png"
+              alt="Swaminarayan City"
+              fill
+              sizes="(max-width: 768px) 240px, 320px"
+              style={{ objectFit: "contain" }}
+              priority
+            />
+          </div>
+        </div>
+      )}
+
       {/* Pristine Motion Canvas - Zero text & Zero overlay during motion */}
       <canvas
         ref={canvasRef}
@@ -554,6 +632,19 @@ export default function Hero({
             max-width: 320px !important;
             padding: 13px 20px !important;
             font-size: 0.82rem !important;
+          }
+        }
+
+        @keyframes loaderLogoBreath {
+          0%, 100% {
+            opacity: 0.82;
+            transform: scale(0.97);
+            filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.25));
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 38px rgba(212, 175, 55, 0.6));
           }
         }
 
