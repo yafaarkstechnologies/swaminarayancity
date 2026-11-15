@@ -1,72 +1,69 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Outfit } from "next/font/google";
-import "./globals.css";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import "lenis/dist/lenis.css";
+import "./mag.css";
+import "./pages.css";
+import "./wow.css";
+import "./tone.css";
+import "./home.css";
+import "./immersive.css";
+import "./scenes.css";
+import "./nav.css";
+import SmoothScroll from "./components/SmoothScroll";
+import { GalleryProvider } from "./components/mag/Gallery";
+import Header from "./components/mag/Header";
+import Logo from "./components/mag/Logo";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
+// One family, Plus Jakarta Sans: medium weight for headings, regular for text, wide capitals for labels.
+const small = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-small", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#04070a",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
 };
 
+const description =
+  "Swaminarayan Group has built homes in Kalyan–Dombivli since 2006. Explore Swaminarayan City, a 100+ acre township in Dombivli West with a clubhouse that is built and open, and our new address in Dombivli East.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://swaminarayan-city.com"),
-  title: "Swaminarayan City - Tower Calista, Dombivli West | 1, 2 & 3 BHK Luxury Residences",
-  description:
-    "Discover Tower Calista at Swaminarayan City, a 100-acre integrated township in Dombivli West offering 1, 2 & 3 BHK luxury residences starting at Rs. 44.99 Lacs*.",
-  keywords: [
-    "Swaminarayan City",
-    "Tower Calista",
-    "Dombivli West",
-    "1 BHK in Dombivli",
-    "2 BHK in Dombivli",
-    "3 BHK in Dombivli",
-    "Luxury Apartments Dombivli",
-    "Township in Dombivli",
-  ],
-  authors: [{ name: "Swaminarayan City" }],
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/logo.png",
+  metadataBase: new URL("https://www.swaminarayan-group.com"),
+  title: {
+    default: "Swaminarayan Group | Homes & Townships in Kalyan–Dombivli",
+    template: "%s | Swaminarayan Group",
   },
+  description,
   openGraph: {
-    title: "Swaminarayan City - Tower Calista, Dombivli West",
-    description:
-      "1, 2 & 3 BHK Luxury Residences starting at Rs. 44.99 Lacs* in a 100-Acre Integrated Township.",
-    images: [
-      {
-        url: "/neew hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Swaminarayan City Tower Calista",
-      },
-    ],
+    title: "Swaminarayan Group",
+    description,
+    images: [{ url: "/shoot/182100.webp", width: 2400, height: 1351 }],
     locale: "en_IN",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${cinzel.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={small.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>
+        {/* Reveals are opt-in: photographs only wait to fade in once scripts are known to run. The curtain only falls on the first page of a visit. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('sg-in'))document.documentElement.classList.add('seen');sessionStorage.setItem('sg-in','1')}catch(e){}",
+          }}
+        />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <div className="loader" aria-hidden="true">
+          <Logo className="is-stacked" />
+          <b />
+        </div>
+        <Header />
+        <GalleryProvider>{children}</GalleryProvider>
+      </body>
     </html>
   );
 }

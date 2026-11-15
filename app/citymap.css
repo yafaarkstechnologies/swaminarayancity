@@ -1,0 +1,691 @@
+/* ==========================================================================
+   City map — a stylised, hand-drawn map. The chosen route draws itself
+   (stroke-dashoffset on a pathLength=1 path) and a light travels along it.
+   ========================================================================== */
+
+.lx-map2 {
+  background: var(--lx-bg);
+}
+
+.lx-map2-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 60px;
+  margin-bottom: clamp(28px, 4vh, 48px);
+}
+
+.lx-page .lx-map2-head h2 {
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+}
+
+.lx-map2-lede {
+  max-width: 24rem;
+  color: var(--lx-muted);
+  line-height: 1.7;
+}
+
+.lx-map2-frame {
+  position: relative;
+}
+
+.lx-map2-scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--lx-line);
+  border-radius: 6px;
+  background: var(--lx-paper);
+}
+
+.lx-map2-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* The whole map fits on one screen. */
+.lx-map2-canvas {
+  position: relative;
+  width: min(100%, calc((100svh - 150px) * 1000 / 700));
+  margin-inline: auto;
+  aspect-ratio: 1000 / 700;
+}
+
+.lx-map2-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Geography ---------- */
+
+.lx-map2-river {
+  fill: none;
+  stroke: #d6e3e6;
+  stroke-width: 74;
+  stroke-linecap: round;
+}
+
+.lx-map2-river-line {
+  fill: none;
+  stroke: #c3d6db;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 8;
+}
+
+.lx-map2-water {
+  fill: #8fa9b0;
+  font-family: var(--lx-display);
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+.lx-map2-ferry {
+  fill: none;
+  stroke: #7d9aa3;
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+}
+
+.lx-map2-road {
+  fill: none;
+  stroke: #e2d9c9;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lx-map2-road.is-major {
+  stroke: #d8cdb9;
+  stroke-width: 11;
+}
+
+.lx-map2-bridge {
+  stroke: #b9ab93;
+  stroke-width: 15;
+  stroke-linecap: butt;
+}
+
+.lx-map2-rail {
+  fill: none;
+  stroke: #3a3733;
+  stroke-width: 2.5;
+  stroke-dasharray: 10 6;
+}
+
+.lx-map2-rail.is-new {
+  stroke: #8a857d;
+  stroke-dasharray: 4 5;
+}
+
+.lx-map2-township {
+  fill: rgba(224, 32, 42, 0.07);
+  stroke: var(--lx-red);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+/* ---------- Routes ---------- */
+
+.lx-map2-route {
+  fill: none;
+  stroke: rgba(21, 20, 18, 0.22);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.lx-map2-route.is-active {
+  stroke: var(--lx-red);
+  stroke-width: 5;
+  animation: lx-map2-draw 1.3s var(--lx-ease) both;
+}
+
+@keyframes lx-map2-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lx-map2-stop {
+  fill: var(--lx-paper);
+  stroke: var(--lx-ink);
+  stroke-width: 2.5;
+  transition: fill 0.4s ease;
+}
+
+.lx-map2-stop.is-active {
+  fill: var(--lx-red);
+  stroke: #fff;
+}
+
+.lx-map2-traveller {
+  fill: #fff;
+  stroke: var(--lx-red);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(224, 32, 42, 0.6));
+}
+
+.lx-map2-home circle {
+  fill: var(--lx-red);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.lx-map2-home .lx-map2-ring {
+  fill: none;
+  stroke: var(--lx-red);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lx-map2-ring 2.6s var(--lx-ease) infinite;
+}
+
+@keyframes lx-map2-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+.lx-map2-compass circle {
+  fill: var(--lx-paper);
+  stroke: var(--lx-line);
+}
+
+.lx-map2-compass path {
+  fill: var(--lx-ink);
+}
+
+.lx-map2-compass text {
+  fill: var(--lx-muted);
+  font-family: var(--lx-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* ---------- Labels ---------- */
+
+.lx-map2-home-label {
+  position: absolute;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--lx-ink);
+  color: var(--lx-bg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+  text-transform: uppercase;
+  transform: translate(-50%, calc(-100% - 22px));
+  white-space: nowrap;
+}
+
+.lx-map2-pin {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--lx-line);
+  border-radius: 8px;
+  background: rgba(251, 250, 247, 0.94);
+  color: var(--lx-ink);
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--lx-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lx-map2-pin.is-right {
+  transform: translateX(-100%);
+  text-align: right;
+}
+
+.lx-map2-pin:hover {
+  border-color: var(--lx-ink);
+}
+
+.lx-map2-pin.is-active {
+  border-color: var(--lx-ink);
+  background: var(--lx-ink);
+  color: var(--lx-bg);
+}
+
+.lx-map2-pin b {
+  font-family: var(--lx-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lx-map2-pin b small {
+  font-family: var(--lx-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lx-map2-pin span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.lx-map2-place {
+  position: absolute;
+  color: var(--lx-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  pointer-events: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lx-map2-swipe {
+  display: none;
+}
+
+/* ---------- Info line ---------- */
+
+.lx-map2-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding-top: 24px;
+}
+
+.lx-map2-info > div {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  animation: lx-rise 0.6s var(--lx-ease) both;
+}
+
+.lx-map2-info b {
+  flex: none;
+  font-family: var(--lx-display);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lx-map2-info b small {
+  font-family: var(--lx-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lx-map2-info p {
+  max-width: 38rem;
+  color: var(--lx-muted);
+  line-height: 1.6;
+}
+
+.lx-map2-info strong {
+  color: var(--lx-ink);
+  font-weight: 600;
+}
+
+.lx-map2-info .lx-fine {
+  margin: 0;
+}
+
+/* ---------- Phones: a swipeable map ---------- */
+
+@media (max-width: 800px) {
+  .lx-map2-canvas {
+    width: 820px;
+    margin: 0;
+  }
+
+  .lx-map2-pin b {
+    font-size: 1.1rem;
+  }
+
+  .lx-map2-swipe {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(21, 20, 18, 0.8);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    pointer-events: none;
+    text-transform: uppercase;
+  }
+
+  .lx-map2-info > div {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-map2-route.is-active,
+  .lx-map2-home .lx-map2-ring {
+    animation: none;
+  }
+}
+
+/* ---------- On-map tags (passive) ---------- */
+
+.lx-map2-pin {
+  padding: 5px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.lx-map2-pin span {
+  font-size: 9.5px;
+  opacity: 1;
+}
+
+/* ---------- Destination buttons, outside the map ---------- */
+
+.lx-map2-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lx-map2-buttons button {
+  display: grid;
+  gap: 6px;
+  min-height: 84px;
+  padding: 14px 16px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  background: var(--lx-paper);
+  color: var(--lx-ink);
+  text-align: left;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--lx-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lx-map2-buttons button:hover {
+  border-color: var(--lx-ink);
+  transform: translateY(-2px);
+}
+
+.lx-map2-buttons button.is-active {
+  border-color: var(--lx-red);
+  background: var(--lx-red);
+  color: #fff;
+}
+
+.lx-map2-buttons b {
+  font-family: var(--lx-display);
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lx-map2-buttons b small {
+  font-family: var(--lx-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lx-map2-buttons span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.lx-map2-info > p:first-child {
+  max-width: 44rem;
+  color: var(--lx-muted);
+  line-height: 1.6;
+  animation: lx-rise 0.6s var(--lx-ease) both;
+}
+
+@media (max-width: 1000px) {
+  .lx-map2-buttons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .lx-map2-buttons {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .lx-map2-buttons button {
+    min-height: 72px;
+    padding: 12px;
+  }
+}
+
+/* ==========================================================================
+   Map buttons — tactile: lift on hover, sink on press, ripple from the tap,
+   an arrow that turns into a drawn route when selected, and an inviting
+   wave before the first choice.
+   ========================================================================== */
+
+.lx-map2-buttons button {
+  position: relative;
+  overflow: hidden;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(21, 20, 18, 0.04);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s var(--lx-ease);
+}
+
+.lx-map2-buttons button:hover {
+  border-color: var(--lx-ink);
+  box-shadow: 0 14px 30px -18px rgba(21, 20, 18, 0.45);
+  transform: translateY(-3px);
+}
+
+.lx-map2-buttons button:active {
+  box-shadow: 0 2px 6px -4px rgba(21, 20, 18, 0.4);
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.lx-map2-buttons button:focus-visible {
+  outline: 2px solid var(--lx-red);
+  outline-offset: 3px;
+}
+
+.lx-map2-btn-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lx-map2-buttons .lx-map2-btn-name {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+
+.lx-map2-btn-cta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.lx-map2-buttons button:hover .lx-map2-btn-cta,
+.lx-map2-buttons button.is-active .lx-map2-btn-cta {
+  opacity: 1;
+}
+
+/* Round action icon: an arrow that becomes a drawn route when selected. */
+.lx-map2-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--lx-line);
+  border-radius: 50%;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.45s var(--lx-ease);
+}
+
+.lx-map2-go svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.lx-map2-go .is-route {
+  display: none;
+}
+
+.lx-map2-buttons button:hover .lx-map2-go {
+  border-color: var(--lx-ink);
+  background: var(--lx-ink);
+  color: var(--lx-bg);
+  transform: translateX(3px);
+}
+
+.lx-map2-buttons button.is-active .lx-map2-go {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: #fff;
+  color: var(--lx-red);
+  transform: none;
+}
+
+.lx-map2-buttons button.is-active .lx-map2-go .is-arrow {
+  display: none;
+}
+
+.lx-map2-buttons button.is-active .lx-map2-go .is-route {
+  display: block;
+  stroke-dasharray: 30;
+  animation: lx-map2-glyph 1.1s var(--lx-ease) both;
+}
+
+@keyframes lx-map2-glyph {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lx-map2-buttons button.is-active:hover {
+  border-color: var(--lx-red);
+  box-shadow: 0 14px 30px -16px rgba(224, 32, 42, 0.6);
+}
+
+/* Ripple from the tap point. */
+.lx-map2-buttons button::after {
+  position: absolute;
+  top: var(--ry, 50%);
+  left: var(--rx, 50%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--lx-red);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lx-map2-buttons button.is-rippling::after {
+  animation: lx-map2-ripple 0.7s ease-out;
+}
+
+@keyframes lx-map2-ripple {
+  from {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(40);
+  }
+}
+
+/* Looping animations rest while the map is off screen (CityMap sets data-onscreen). */
+.lx-map2:not([data-onscreen]) *,
+.lx-map2:not([data-onscreen]) *::after {
+  animation-play-state: paused;
+}
+
+/* Before the first choice, a gentle wave runs across the buttons. */
+.lx-map2-buttons.is-inviting button {
+  animation: lx-map2-invite 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 0.18s);
+}
+
+@keyframes lx-map2-invite {
+  0%,
+  70%,
+  100% {
+    border-color: var(--lx-line);
+    box-shadow: 0 1px 0 rgba(21, 20, 18, 0.04);
+  }
+  80% {
+    border-color: var(--lx-red);
+    box-shadow: 0 0 0 4px rgba(224, 32, 42, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-map2-buttons.is-inviting button,
+  .lx-map2-buttons button.is-rippling::after,
+  .lx-map2-buttons button.is-active .lx-map2-go .is-route {
+    animation: none;
+  }
+}
+
+.lx-map2-buttons .lx-map2-btn-top,
+.lx-map2-buttons .lx-map2-btn-cta {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.lx-map2-buttons .lx-map2-btn-top {
+  font-size: inherit;
+  opacity: 1;
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Superseded pages and components kept for reference, not built.
+    "_archive/**",
   ]),
 ]);
 

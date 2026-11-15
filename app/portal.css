@@ -1,0 +1,270 @@
+/* ==========================================================================
+   The Portal — home hero
+   The drone film plays inside knockout letters (an ivory sheet blended with
+   `screen`: black letters reveal what is beneath, ivory stays ivory). The red
+   full stop opens and the camera flies through it into the film.
+   --p (0 → 1) comes from useScrollProgress; the zoom transform is set in JS.
+   ========================================================================== */
+
+.lx-portal {
+  position: relative;
+  height: 520vh;
+  background: var(--lx-bg);
+}
+
+.lx-portal-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.lx-portal-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Darkens the film only once we are inside, so captions read cleanly. */
+.lx-portal-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(18, 17, 15, 0.8) 0%, rgba(18, 17, 15, 0.1) 55%, rgba(18, 17, 15, 0.3) 100%);
+  opacity: clamp(0, (var(--p, 0) - 0.4) * 5, 1);
+}
+
+.lx-portal-mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--lx-bg);
+  mix-blend-mode: screen;
+  container-type: inline-size;
+}
+
+.lx-portal-word {
+  width: max-content;
+  color: #000;
+  font-family: var(--lx-display);
+  /* Matches PortalHero's fit (~66% of the stage, max 180px) so the first paint doesn't shift. */
+  font-size: min(9vw, 180px);
+  font-size: min(9.12cqw, 180px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lx-portal-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: #000;
+  vertical-align: baseline;
+}
+
+/* The logo’s red dot sits over the full stop, then melts away to open the portal. */
+.lx-portal-red {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dot-size, 0);
+  height: var(--dot-size, 0);
+  border-radius: 50%;
+  background: var(--lx-red);
+  opacity: clamp(0, 1 - var(--p, 0) * 28, 1);
+  pointer-events: none;
+  /* Placed with a transform, not top/left, so landing on the measured dot isn't a layout shift. */
+  transform: translate(calc(var(--dot-x, -100px) - 50%), calc(var(--dot-y, -100px) - 50%));
+}
+
+.lx-portal-red::after {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--lx-red);
+  border-radius: 50%;
+  content: "";
+  animation: lx-portal-pulse 2.6s var(--lx-ease) infinite;
+}
+
+@keyframes lx-portal-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.lx-portal-ui {
+  position: absolute;
+  inset: 0;
+  color: var(--lx-ink);
+  opacity: clamp(0, 1 - var(--p, 0) * 22, 1);
+  pointer-events: none;
+}
+
+.lx-portal-ui .lx-label {
+  position: absolute;
+  top: clamp(110px, 17vh, 170px);
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  margin: 0;
+}
+
+.lx-portal-cue {
+  position: absolute;
+  bottom: clamp(36px, 8vh, 72px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: var(--lx-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.lx-portal-cue::after {
+  width: 1px;
+  height: 40px;
+  background: currentColor;
+  content: "";
+  transform-origin: top;
+  animation: lx-portal-drip 2.2s var(--lx-ease) infinite;
+}
+
+@keyframes lx-portal-drip {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Captions inside the film, each fading in and out over its own stretch of the scroll. */
+.lx-portal-caption {
+  --f: min(clamp(0, (var(--p, 0) - var(--in)) / 0.05, 1), clamp(0, (var(--out) - var(--p, 0)) / 0.05, 1));
+  position: absolute;
+  color: var(--lx-bg);
+  opacity: var(--f);
+  pointer-events: none;
+  transform: translateY(calc((1 - var(--f)) * 28px));
+}
+
+.lx-portal-caption.is-mid {
+  --in: 0.47;
+  --out: 0.68;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding-inline: var(--lx-gutter);
+  text-align: center;
+}
+
+.lx-portal-caption.is-end {
+  --in: 0.74;
+  --out: 1.3;
+  right: var(--lx-gutter);
+  bottom: clamp(56px, 12vh, 130px);
+  left: var(--lx-gutter);
+}
+
+.lx-portal[data-live="true"] .lx-portal-caption.is-end {
+  pointer-events: auto;
+}
+
+.lx-portal-line {
+  font-family: var(--lx-display);
+  font-size: clamp(2.6rem, 6.4vw, 6.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lx-portal-line em {
+  font-style: italic;
+}
+
+.lx-portal-caption.is-end .lx-portal-line {
+  margin-bottom: 34px;
+}
+
+.lx-portal-note {
+  position: absolute;
+  right: var(--lx-gutter);
+  bottom: 18px;
+  color: rgba(246, 243, 238, 0.55);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  opacity: clamp(0, (var(--p, 0) - 0.42) * 10, 1);
+}
+
+/* The header reads dark while the hero is still ivory. */
+html[data-hero-tone="light"] .lx-header[data-scrolled="false"]:not(.is-open):not(.is-mega) .lx-header-bar {
+  color: var(--lx-ink);
+}
+
+html[data-hero-tone="light"] .lx-header[data-scrolled="false"]:not(.is-open):not(.is-mega) .lx-logo .is-light {
+  display: none;
+}
+
+html[data-hero-tone="light"] .lx-header[data-scrolled="false"]:not(.is-open):not(.is-mega) .lx-logo .is-dark {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .lx-portal {
+    height: 440vh;
+  }
+
+  .lx-portal-word {
+    /* ~90% of the stage for the wider line, as PortalHero fits it. */
+    font-size: 21.4vw;
+    font-size: 21.4cqw;
+    line-height: 0.86;
+  }
+
+  .lx-portal-word > span {
+    display: block;
+  }
+
+  .lx-portal-line {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .lx-portal-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-portal-red::after,
+  .lx-portal-cue::after {
+    animation: none;
+  }
+}

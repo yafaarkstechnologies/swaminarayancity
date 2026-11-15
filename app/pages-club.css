@@ -1,0 +1,790 @@
+/* The clubhouse page: the approach, a day in the rooms, the banquet hall's lights, the directory. */
+
+/* ——— The approach ——— */
+
+.apr {
+  --h: 0;
+  --f: 0;
+  --q: 0;
+  height: 520vh;
+  background: var(--night);
+  color: #f4eee3;
+}
+
+.apr-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.apr-layer {
+  --t: 1;
+  --z: 0;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--t)) * 46%) calc((1 - var(--t)) * 44%) round calc((1 - var(--t)) * 22px));
+  opacity: min(1, calc(var(--t) * 8));
+  will-change: clip-path;
+}
+
+.apr-layer img {
+  object-fit: cover;
+  transform: scale(calc(1 + (1 - var(--t)) * 0.16 + var(--z) * 0.1));
+  will-change: transform;
+}
+
+.apr-layer::after {
+  position: absolute;
+  inset: 0;
+  background: #0b0805;
+  opacity: calc(var(--z) * 0.55);
+  content: "";
+}
+
+.apr-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background:
+    linear-gradient(to top, rgba(10, 7, 4, 0.78), rgba(10, 7, 4, 0) 48%),
+    linear-gradient(to bottom, rgba(10, 7, 4, 0.5), rgba(10, 7, 4, 0) 22%),
+    radial-gradient(closest-side, rgba(10, 7, 4, calc(var(--f) * 0.62)), rgba(10, 7, 4, calc(var(--f) * 0.25)));
+  pointer-events: none;
+}
+
+.apr-title {
+  position: absolute;
+  bottom: calc(var(--pad) + 4.6rem);
+  left: var(--pad);
+  z-index: 11;
+  margin: 0;
+  font-size: clamp(4rem, 12.5vw, 13.5rem);
+  line-height: 0.88 !important;
+  opacity: calc(1 - var(--h));
+  transform: translateY(calc(var(--h) * -48px));
+  animation: apr-in 1.4s var(--ease) 0.4s both;
+}
+
+.apr-lede {
+  position: absolute;
+  bottom: var(--pad);
+  left: var(--pad);
+  z-index: 11;
+  max-width: 30em;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  line-height: 1.55;
+  opacity: calc(0.9 - var(--h));
+  animation: apr-in 1.4s var(--ease) 0.6s both;
+}
+
+@keyframes apr-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.apr-say {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 11;
+  width: 16em;
+  height: 1.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: right;
+  opacity: calc(1 - var(--f));
+}
+
+.apr-say li {
+  position: absolute;
+  inset: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s,
+    transform 0.5s var(--ease);
+}
+
+.apr-say li[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.apr-say b {
+  margin-right: 1em;
+  color: var(--saffron);
+  font-weight: 600;
+}
+
+.apr-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 12;
+  width: calc(var(--q) * 100%);
+  height: 3px;
+  background: var(--saffron);
+}
+
+.apr-end {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 0 var(--pad);
+  text-align: center;
+  opacity: var(--f);
+  transform: translateY(calc((1 - var(--f)) * 36px));
+  pointer-events: none;
+}
+
+.apr[data-end] .apr-end {
+  pointer-events: auto;
+}
+
+.apr-end h2 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 7.6rem);
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
+}
+
+.apr-end p {
+  max-width: 32em;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ——— A day at the clubhouse ——— */
+
+.day {
+  --dk: 0;
+  --sx: 0%;
+  --sy: 0%;
+  --q: 0;
+  height: calc(var(--n) * 72vh + 100vh);
+  background: color-mix(in oklab, var(--night) calc(var(--dk) * 100%), var(--ivory));
+  color: color-mix(in oklab, #f4eee3 calc(var(--dk) * 100%), var(--ink));
+}
+
+.day[data-ground="dark"] {
+  --em: var(--saffron);
+}
+
+.day-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-areas:
+    "side frame"
+    "times times";
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.3fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 28px clamp(28px, 4vw, 72px);
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(92px, 11vh, 120px) var(--pad) 26px;
+}
+
+.day-frame {
+  position: relative;
+  grid-area: frame;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.day-pic {
+  --v: 0;
+  position: absolute;
+  inset: 0;
+  opacity: var(--v);
+}
+
+.day-pic img {
+  object-fit: cover;
+  transform: scale(calc(1.07 - var(--v) * 0.07));
+}
+
+.day-side {
+  display: flex;
+  grid-area: side;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.day-title {
+  margin: 0 0 auto;
+  font-size: clamp(2rem, 3.4vw, 3.6rem);
+}
+
+.day-sky {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 2.4;
+  margin: 24px 0 6px;
+}
+
+.day-sky::before {
+  position: absolute;
+  inset: 0 0 0;
+  border: 1px dashed currentColor;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  opacity: 0.3;
+  content: "";
+}
+
+.day-sky::after {
+  position: absolute;
+  right: -12px;
+  bottom: 0;
+  left: -12px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  content: "";
+}
+
+.day-sky i {
+  position: absolute;
+  bottom: var(--sy);
+  left: var(--sx);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in oklab, #f4eee3 calc(var(--dk) * 100%), var(--sun));
+  box-shadow: 0 0 0 6px color-mix(in oklab, rgba(244, 238, 227, 0.12) calc(var(--dk) * 100%), rgba(215, 20, 28, 0.14));
+  transform: translate(-50%, 50%);
+}
+
+.day-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  margin: 0 0 18px;
+  font-size: clamp(4rem, 8.4vw, 9rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.day-clock small {
+  font-size: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.day-list {
+  position: relative;
+  min-height: 12.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-list li {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s,
+    transform 0.6s var(--ease);
+  pointer-events: none;
+}
+
+.day-list li[data-on] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.day-list h3 {
+  margin: 0 0 12px;
+  color: var(--em);
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+}
+
+.day-list p {
+  max-width: 26em;
+  margin: 0;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.day-more {
+  margin-top: 18px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.day-more:hover {
+  color: var(--em);
+}
+
+.day-times {
+  position: relative;
+  display: flex;
+  grid-area: times;
+  justify-content: space-between;
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.day-times::before,
+.day-times::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.day-times::before {
+  right: 0;
+  opacity: 0.2;
+}
+
+.day-times::after {
+  width: calc(var(--q) * 100%);
+  background: var(--em);
+}
+
+.day-times li {
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.day-times li[data-on] {
+  color: var(--em);
+  opacity: 1;
+}
+
+.day-times small {
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  text-transform: uppercase;
+}
+
+/* ——— The banquet hall ——— */
+
+.bqt {
+  --l: 0;
+  --w: 0;
+  height: 240vh;
+  background: #060403;
+  color: #f4eee3;
+}
+
+.bqt-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.bqt-img {
+  position: absolute;
+  inset: 0;
+}
+
+.bqt-img img {
+  object-fit: cover;
+  transform: scale(calc(1.06 - var(--l) * 0.06));
+}
+
+.bqt-dark {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 40% at 50% 22%, rgba(6, 4, 3, calc(0.7 * (1 - var(--l)))), rgba(6, 4, 3, calc(0.94 * (1 - var(--l))))),
+    linear-gradient(to top, rgba(8, 6, 4, calc(0.86 * var(--w))), rgba(8, 6, 4, 0) 58%);
+}
+
+.bqt-hush {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  opacity: calc(1 - var(--l) * 2.2);
+}
+
+.bqt-copy {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 18px 5vw;
+  opacity: var(--w);
+  transform: translateY(calc((1 - var(--w)) * 40px));
+}
+
+.bqt-copy h2 {
+  grid-row: span 2;
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 5rem);
+}
+
+.bqt-copy p {
+  max-width: 28em;
+  margin: 0;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+.bqt-copy .pill {
+  justify-self: start;
+}
+
+.bqt-note {
+  position: absolute;
+  top: calc(var(--pad) + 64px);
+  right: var(--pad);
+  padding: 0.6em 0.9em;
+  border-radius: 99px;
+  background: rgba(18, 13, 8, 0.72);
+  color: #f4eee3;
+  font-size: 0.66rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: var(--l);
+}
+
+/* ——— Every room, every photograph ——— */
+
+.dir {
+  position: relative;
+  padding: clamp(96px, 11vw, 180px) var(--pad) clamp(80px, 9vw, 140px);
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.dir-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 6vw;
+}
+
+.dir-head h2 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 6.4rem);
+}
+
+.dir-head p {
+  max-width: 28em;
+  margin: 0;
+  color: var(--mu);
+  line-height: 1.6;
+}
+
+.dir-list {
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rl);
+  list-style: none;
+}
+
+.dir-list button {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1.1fr) minmax(0, 1fr) 7em;
+  align-items: baseline;
+  gap: 8px 24px;
+  width: 100%;
+  padding: clamp(16px, 1.8vw, 26px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--rl);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    padding 0.5s var(--ease),
+    color 0.3s;
+}
+
+.dir-list button:hover,
+.dir-list button:focus-visible {
+  padding-left: 18px;
+}
+
+.dir-list button:hover .dir-name,
+.dir-list button:focus-visible .dir-name {
+  color: var(--em);
+}
+
+.dir-no,
+.dir-count {
+  color: var(--mu);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dir-count {
+  text-align: right;
+}
+
+.dir-name {
+  font-size: clamp(1.5rem, 3vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  transition: color 0.3s;
+}
+
+.dir-line {
+  color: var(--mu);
+  line-height: 1.45;
+}
+
+.dir-thumb {
+  display: none;
+}
+
+.dir-float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: clamp(240px, 22vw, 340px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translate(calc(var(--px, -999px) + 28px), calc(var(--py, 0px) - 50%)) scale(0.92);
+  transition:
+    opacity 0.3s,
+    scale 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.dir-float[data-on] {
+  opacity: 1;
+}
+
+.dir-pic {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.dir-pic[data-on] {
+  opacity: 1;
+}
+
+.dir-pic img {
+  object-fit: cover;
+}
+
+@media (hover: none) {
+  .dir-float {
+    display: none;
+  }
+}
+
+/* ——— Phones ——— */
+
+@media (max-width: 820px) {
+  .apr {
+    height: 440vh;
+  }
+
+  .apr-title {
+    bottom: calc(var(--pad) + 9.4rem);
+    font-size: clamp(3.4rem, 17vw, 6rem);
+  }
+
+  .apr-lede {
+    right: var(--pad);
+    bottom: calc(var(--pad) + 2.2rem);
+  }
+
+  .apr-say {
+    right: auto;
+    left: var(--pad);
+    text-align: left;
+  }
+
+  .day {
+    height: calc(var(--n) * 62vh + 100vh);
+  }
+
+  .day-stage {
+    grid-template-areas:
+      "title title"
+      "frame frame"
+      "clock sky"
+      "list list";
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 40svh) auto minmax(0, 1fr);
+    gap: 14px 18px;
+    padding: 82px var(--pad) 18px;
+  }
+
+  .day-side {
+    display: contents;
+  }
+
+  .day-title {
+    grid-area: title;
+    margin: 0;
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .day-sky {
+    grid-area: sky;
+    align-self: end;
+    justify-self: end;
+    width: min(100%, 150px);
+    margin: 0 12px 4px 0;
+  }
+
+  .day-sky i {
+    width: 12px;
+    height: 12px;
+  }
+
+  .day-clock {
+    grid-area: clock;
+    margin: 0;
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+
+  .day-list {
+    grid-area: list;
+    min-height: 0;
+  }
+
+  .day-list h3 {
+    margin-bottom: 8px;
+    font-size: 1.45rem;
+  }
+
+  .day-list p {
+    font-size: 0.95rem;
+  }
+
+  .day-more {
+    margin-top: 12px;
+  }
+
+  .day-times {
+    display: none;
+  }
+
+  .bqt-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .bqt-copy h2 {
+    grid-row: auto;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .bqt-note {
+    top: 84px;
+  }
+
+  .dir-head {
+    grid-template-columns: 1fr;
+  }
+
+  .dir-list button {
+    grid-template-areas:
+      "no name thumb"
+      "no line thumb"
+      "no count thumb";
+    grid-template-columns: 2.2em minmax(0, 1fr) 76px;
+    align-items: start;
+    gap: 4px 14px;
+    padding: 16px 0;
+  }
+
+  .dir-no {
+    grid-area: no;
+    padding-top: 0.5em;
+  }
+
+  .dir-name {
+    grid-area: name;
+    font-size: 1.4rem;
+  }
+
+  .dir-line {
+    grid-area: line;
+    font-size: 0.9rem;
+  }
+
+  .dir-count {
+    grid-area: count;
+    margin-top: 4px;
+    text-align: left;
+  }
+
+  .dir-thumb {
+    position: relative;
+    display: block;
+    grid-area: thumb;
+    align-self: center;
+    width: 76px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .dir-thumb img {
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apr-title,
+  .apr-lede {
+    animation: none;
+  }
+}

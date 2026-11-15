@@ -1,0 +1,410 @@
+/* ==========================================================================
+   A day at Swaminarayan City — the clock turns, the sky changes colour and
+   every hour opens a new scene in an arched window, rising like the sun.
+   Scroll-driven vars from DayCycle: --sky, --hour-deg, --min-deg, --sun, --night.
+   ========================================================================== */
+
+.dc {
+  height: 520vh;
+  transition: color 0.6s ease;
+}
+
+.dc-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 64px;
+  overflow: hidden;
+}
+
+.dc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+}
+
+/* ---------- Clock side ---------- */
+
+.dc-side {
+  display: grid;
+  justify-items: start;
+}
+
+.sc-home-page .dc-side h2 {
+  max-width: 11ch;
+  font-size: clamp(2.2rem, 3.8vw, 3.9rem);
+  line-height: 1.02;
+}
+
+.sc-home-page .dc-side h2 em {
+  display: block;
+  color: var(--sc-gold-deep);
+  transition: color 0.6s ease;
+}
+
+.dc[data-mode="night"] .dc-side h2 em {
+  color: var(--sc-gold-light);
+}
+
+.dc-clock {
+  position: relative;
+  width: clamp(180px, 21vw, 300px);
+  margin-top: clamp(30px, 6vh, 60px);
+  aspect-ratio: 1;
+}
+
+.dc-clock-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.dc-clock-face i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 50%;
+  transform-origin: 50% 100%;
+}
+
+.dc-clock-face i::before {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 1px;
+  height: 6px;
+  background: currentColor;
+  content: "";
+  opacity: 0.35;
+}
+
+.dc-clock-face i.is-hour::before {
+  width: 2px;
+  height: 14px;
+  opacity: 0.9;
+}
+
+.dc-clock-hour,
+.dc-clock-min {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+}
+
+.dc-clock-hour {
+  width: 4px;
+  height: 26%;
+  margin-left: -2px;
+  transform: rotate(var(--hour-deg, 165deg));
+}
+
+.dc-clock-min {
+  width: 2px;
+  height: 38%;
+  margin-left: -1px;
+  background: var(--sc-gold-deep);
+  transform: rotate(var(--min-deg, 180deg));
+}
+
+.dc[data-mode="night"] .dc-clock-min {
+  background: var(--sc-gold-light);
+}
+
+.dc-clock-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Sun (then moon) orbiting the dial. */
+.dc-clock-sun {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(-110deg + var(--sun, 0) * 220deg));
+}
+
+.dc-clock-sun::before {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--sc-saffron);
+  box-shadow: 0 0 34px 10px rgba(238, 138, 43, 0.45);
+  content: "";
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+
+.dc[data-mode="night"] .dc-clock-sun::before {
+  background: #e9ecff;
+  box-shadow: 0 0 30px 8px rgba(200, 210, 255, 0.35);
+}
+
+.dc-time {
+  margin-top: 22px;
+  font-family: var(--sc-display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- The window ---------- */
+
+.dc-window {
+  display: grid;
+  gap: 18px;
+}
+
+.dc-frame {
+  position: relative;
+  height: min(70svh, 700px);
+  overflow: hidden;
+  border-radius: 999px 999px 10px 10px;
+  background: #0b1020;
+  box-shadow: 0 50px 100px -50px rgba(11, 16, 32, 0.55);
+  isolation: isolate;
+}
+
+/* Each scene rises from the horizon like the sun; scrolling back sets it again. */
+.dc-scene {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 50% 100%);
+  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.dc-scene.is-shown {
+  clip-path: circle(150% at 50% 100%);
+}
+
+.dc-scene img {
+  object-fit: cover;
+  transform: scale(1.12);
+  transition: transform 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc-scene.is-active img {
+  transform: scale(1);
+}
+
+/* Evening settles over every scene as the clock moves on. */
+.dc-dusk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(9, 13, 26, 0.85) 0%, rgba(9, 13, 26, 0.2) 45%, rgba(9, 13, 26, 0) 70%),
+    rgba(20, 24, 60, calc(var(--night, 0) * 0.35));
+  pointer-events: none;
+}
+
+.dc-captions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 170px;
+  color: #fff;
+}
+
+.dc-caption {
+  position: absolute;
+  right: clamp(22px, 3vw, 40px);
+  bottom: clamp(22px, 3vw, 36px);
+  left: clamp(22px, 3vw, 40px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc-caption.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+.dc-caption time {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--sc-gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.sc-home-page .dc-caption h3 {
+  font-family: var(--sc-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.dc-caption p {
+  max-width: 28rem;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* The day as a rail of hours under the window. */
+.dc-rail {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  list-style: none;
+}
+
+.dc-rail li {
+  position: relative;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.45;
+  transition: opacity 0.4s ease;
+}
+
+.dc-rail li::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--sc-gold-deep);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc[data-mode="night"] .dc-rail li::before {
+  background: var(--sc-gold-light);
+}
+
+.dc-rail li.is-active {
+  opacity: 1;
+}
+
+.dc-rail li.is-active::before {
+  transform: scaleX(1);
+}
+
+.dc-more {
+  margin-top: clamp(18px, 3.4vh, 40px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 900px) {
+  .dc-stage {
+    justify-content: flex-start;
+    padding-top: 84px;
+  }
+
+  .dc-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dc-side {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "head clock"
+      "time clock";
+    align-items: end;
+    column-gap: 16px;
+  }
+
+  .sc-home-page .dc-side h2 {
+    grid-area: head;
+    font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+  }
+
+  .dc-clock {
+    grid-area: clock;
+    width: 92px;
+    margin-top: 18px;
+  }
+
+  .dc-clock-sun::before {
+    top: -18px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+  }
+
+  .dc-clock-face i.is-hour::before {
+    height: 8px;
+  }
+
+  .dc-clock-face i:not(.is-hour) {
+    display: none;
+  }
+
+  .dc-clock-pin {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+  }
+
+  .dc-time {
+    grid-area: time;
+    margin-top: 6px;
+    font-size: 1.3rem;
+  }
+
+  .dc-frame {
+    height: min(52svh, 520px);
+    border-radius: 200px 200px 8px 8px;
+  }
+
+  .dc-caption p {
+    font-size: 13px;
+  }
+
+  .dc-rail li {
+    font-size: 0;
+  }
+
+  .dc-rail li.is-active {
+    font-size: 10px;
+  }
+
+  .dc-more {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-scene,
+  .dc-scene img,
+  .dc-caption {
+    transition: opacity 0.3s ease;
+  }
+}

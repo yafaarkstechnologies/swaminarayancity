@@ -1,0 +1,723 @@
+/* ==========================================================================
+   Experience — a page of things to play with: an endless wall of renders,
+   a day/night lens, a split-flap board, a deck of rooms and a scratch card.
+   ========================================================================== */
+
+.pl-page {
+  background: var(--lx-bg);
+}
+
+.pl-section {
+  width: min(100% - 2 * var(--lx-gutter), 1320px);
+  margin-inline: auto;
+  padding-block: clamp(90px, 14vh, 160px) 0;
+}
+
+.pl-section:last-child {
+  padding-bottom: clamp(90px, 14vh, 160px);
+}
+
+.pl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 40px;
+  margin-bottom: clamp(24px, 4vh, 40px);
+}
+
+.lx-page .pl-head h2 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+}
+
+.pl-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lx-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* A little pulsing fingertip. */
+.pl-hint-icon {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lx-red);
+}
+
+.pl-hint-icon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--lx-red);
+  content: "";
+  animation: pl-pulse 1.8s ease-out infinite;
+}
+
+.pl-hint .is-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .pl-hint .is-desk {
+    display: none;
+  }
+
+  .pl-hint .is-touch {
+    display: inline;
+  }
+}
+
+.pl-fine {
+  margin-top: 14px;
+  color: var(--lx-muted);
+  font-size: 11px;
+}
+
+@keyframes pl-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* ---------- 1. The endless wall ---------- */
+
+.pl-wall {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--lx-dark);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pl-wall.is-dragging {
+  cursor: grabbing;
+}
+
+.pl-wall-tiles {
+  position: absolute;
+  inset: 0;
+}
+
+.pl-wall-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--tw, 300px) - 14px);
+  height: calc(var(--th, 390px) - 14px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1d1b18;
+  will-change: transform;
+}
+
+.pl-wall-tile img {
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 1.2s var(--lx-ease), filter 0.6s ease;
+  filter: saturate(0.85) brightness(0.8);
+}
+
+.pl-wall-tile:hover img {
+  filter: saturate(1) brightness(1);
+  transform: scale(1.06);
+}
+
+.pl-wall-tile span {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.5s var(--lx-ease);
+}
+
+.pl-wall-tile:hover span {
+  opacity: 1;
+  transform: none;
+}
+
+.pl-wall-copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  color: var(--lx-bg);
+  background: radial-gradient(ellipse at center, rgba(18, 17, 15, 0.7) 0%, rgba(18, 17, 15, 0.1) 60%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.lx-page .pl-wall-copy h1 {
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.95;
+  text-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+}
+
+.pl-wall-copy h1 em {
+  display: block;
+}
+
+.pl-wall-copy .pl-hint {
+  padding: 12px 20px;
+  border: 1px solid rgba(246, 243, 238, 0.35);
+  border-radius: 999px;
+  background: rgba(18, 17, 15, 0.35);
+  color: var(--lx-bg);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 2. Day / night lens ---------- */
+
+.pl-lens-stage {
+  --x: 50%;
+  --y: 45%;
+  --r: 0px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--lx-dark);
+  cursor: none;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pl-lens-stage img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.pl-lens-night {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 1.5px), transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 1.5px), transparent 100%);
+}
+
+.pl-lens-ring {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 20px 60px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.pl-lens-tag {
+  position: absolute;
+  top: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 17, 15, 0.45);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.pl-lens-tag.is-day {
+  left: 16px;
+}
+
+.pl-lens-tag.is-night {
+  right: 16px;
+  background: rgba(20, 24, 60, 0.6);
+}
+
+/* ---------- 3. Split-flap departures board ---------- */
+
+.pl-board {
+  --cell: clamp(10px, calc((100vw - 2 * var(--lx-gutter) - 80px) / 27), 40px);
+  padding: clamp(16px, 2.4vw, 34px);
+  border-radius: 10px;
+  background: #0d0d0e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 50px 100px -50px rgba(0, 0, 0, 0.6);
+  color: #f3eee5;
+  cursor: pointer;
+  outline-offset: 4px;
+  user-select: none;
+}
+
+.pl-board:active {
+  transform: scale(0.995);
+}
+
+.pl-board-top,
+.pl-board-cols {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pl-board-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--lx-gold);
+}
+
+.pl-board-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.pl-board-cols {
+  margin-top: 16px;
+  color: rgba(243, 238, 229, 0.45);
+}
+
+.pl-board-cols span:last-child {
+  width: calc(var(--cell) * 7 + 12px);
+}
+
+.pl-board-rows {
+  display: grid;
+  gap: calc(var(--cell) * 0.28);
+  margin-top: 10px;
+  perspective: 400px;
+}
+
+.pl-board-row {
+  display: flex;
+  gap: 2px;
+}
+
+.pl-flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--cell);
+  height: calc(var(--cell) * 1.45);
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #1f1f22 0 49%, #18181a 51% 100%);
+  color: #f3eee5;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: calc(var(--cell) * 0.78);
+  font-weight: 600;
+  line-height: 1;
+  transform-origin: 50% 50%;
+  white-space: pre;
+}
+
+/* The hinge line across each flap. */
+.pl-flap::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.75);
+  content: "";
+}
+
+.pl-flap.is-gap {
+  margin-left: calc(var(--cell) * 0.4);
+}
+
+.pl-board-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 4. The deck of rooms ---------- */
+
+.pl-deck {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(72svh, 640px);
+  outline: none;
+}
+
+.pl-card {
+  --depth: 0;
+  --keep: 0;
+  --pass: 0;
+  position: absolute;
+  width: min(420px, 86vw);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--lx-dark);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.5);
+  transform: translateY(calc(var(--depth) * 16px)) scale(calc(1 - var(--depth) * 0.05));
+  transition: transform 0.6s var(--lx-ease);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.pl-card.is-top {
+  cursor: grab;
+}
+
+.pl-card.is-top:active {
+  cursor: grabbing;
+}
+
+.pl-card img {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.pl-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.8) 0%, rgba(12, 11, 10, 0) 45%);
+}
+
+.pl-card-copy {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  gap: 4px;
+  color: #fff;
+}
+
+.pl-card-copy strong {
+  font-family: var(--lx-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+}
+
+.pl-card-copy small {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.pl-stamp {
+  position: absolute;
+  top: 28px;
+  padding: 6px 16px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pl-stamp.is-keep {
+  left: 24px;
+  color: #5fd08a;
+  opacity: var(--keep);
+  transform: rotate(-12deg);
+}
+
+.pl-stamp.is-pass {
+  right: 24px;
+  color: #ff5a5f;
+  opacity: var(--pass);
+  transform: rotate(12deg);
+}
+
+.pl-deck-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.pl-deck-buttons button {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--lx-line);
+  border-radius: 50%;
+  background: var(--lx-paper);
+  color: var(--lx-ink);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.pl-deck-buttons button:hover {
+  background: var(--lx-ink);
+  color: var(--lx-bg);
+}
+
+.pl-deck-buttons button.is-keep:hover {
+  background: var(--lx-red);
+  border-color: var(--lx-red);
+  color: #fff;
+}
+
+.pl-deck-buttons button:active {
+  transform: scale(0.9);
+}
+
+.pl-deck-buttons svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.pl-deck-count {
+  min-width: 48px;
+  color: var(--lx-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.pl-deck-end {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 34rem;
+  text-align: center;
+  animation: pl-rise 0.9s var(--lx-ease) both;
+}
+
+.pl-deck-end h3 {
+  font-family: var(--lx-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+}
+
+.pl-deck-end ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.pl-deck-end li {
+  position: relative;
+  width: 84px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.pl-deck-end li img {
+  object-fit: cover;
+}
+
+.pl-deck-end p {
+  color: var(--lx-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pl-deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 28px;
+}
+
+.pl-deck-actions .lx-link {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: none;
+  color: var(--lx-ink);
+  cursor: pointer;
+}
+
+@keyframes pl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* ---------- 5. Scratch card ---------- */
+
+.pl-scratch {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--lx-dark);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pl-scratch img {
+  object-fit: cover;
+}
+
+.pl-scratch::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(12, 11, 10, 0.55) 0%, rgba(12, 11, 10, 0) 65%),
+    linear-gradient(to top, rgba(12, 11, 10, 0.6), rgba(12, 11, 10, 0.1) 60%);
+  content: "";
+}
+
+.pl-scratch-offer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+}
+
+.pl-scratch-offer h3 {
+  font-family: var(--lx-display);
+  font-size: clamp(2rem, 5vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.pl-scratch-offer h3 em {
+  display: block;
+  color: var(--lx-gold);
+}
+
+.pl-scratch-offer p {
+  max-width: 30rem;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.pl-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 1s ease;
+}
+
+.pl-scratch.is-revealed .pl-scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pl-scratch.is-revealed .pl-scratch-offer > * {
+  animation: pl-rise 1s var(--lx-ease) both;
+}
+
+.pl-scratch.is-revealed .pl-scratch-offer > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.pl-scratch.is-revealed .pl-scratch-offer > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.pl-scratch-skip {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  border: 0;
+  background: none;
+  color: var(--lx-muted);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 700px) {
+  .pl-lens-stage {
+    aspect-ratio: 4 / 5;
+  }
+
+  .pl-lens-stage img {
+    object-position: 50% 50%;
+  }
+
+  .pl-board-top span:first-child {
+    font-size: 9px;
+  }
+
+  /* Phones: the time drops under its destination so the flaps can be twice the size. */
+  .pl-board {
+    --cell: calc((100vw - 2 * var(--lx-gutter) - 32px - 36px) / 19);
+    padding: 16px;
+  }
+
+  .pl-board-cols {
+    display: none;
+  }
+
+  .pl-board-rows {
+    gap: 14px;
+  }
+
+  .pl-board-row {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+
+  .pl-flap.is-gap {
+    margin-left: 0;
+  }
+
+  .pl-flap.is-gap,
+  .pl-flap.is-gap ~ .pl-flap {
+    background: linear-gradient(to bottom, #2a2410 0 49%, #221d0c 51% 100%);
+    color: var(--lx-gold);
+  }
+
+  .pl-scratch {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-hint-icon::after,
+  .pl-deck-end,
+  .pl-scratch.is-revealed .pl-scratch-offer > * {
+    animation: none;
+  }
+}

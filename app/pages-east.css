@@ -1,0 +1,376 @@
+/* Dombivli East: a plan that draws itself, what the same team finished, and how to be first. */
+
+/* ——— The drawing ——— */
+
+.ed {
+  --p: 0.22;
+  --x: 0;
+  height: 270vh;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.ed-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(29, 22, 14, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 22, 14, 0.06) 1px, transparent 1px);
+  background-position: center;
+  background-size: 48px 48px;
+}
+
+.ed-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transform: scale(calc(1.04 - var(--x) * 0.04));
+}
+
+.ed-plan g {
+  --g: clamp(0, calc((var(--p) - var(--s)) * 3.2), 1);
+}
+
+.ed-plan path,
+.ed-plan circle:not(.ed-dot) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--g));
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.ed-plan .is-road {
+  stroke: rgba(29, 22, 14, 0.45);
+  stroke-width: 1.5;
+}
+
+.ed-plan .is-fine {
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+
+.ed-plan .is-tower path {
+  fill: var(--saffron);
+  fill-opacity: calc(var(--x) * 0.85);
+  stroke-width: 2.4;
+}
+
+.ed-text {
+  fill: var(--ink);
+  stroke: none;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-anchor: middle;
+  text-transform: uppercase;
+  opacity: calc(var(--x) * 0.75);
+}
+
+.ed-dot {
+  fill: var(--sun);
+  stroke: none;
+  transform: scale(var(--x));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ed-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--ivory) 6%, rgba(244, 238, 227, 0) 46%);
+  pointer-events: none;
+}
+
+.ed-copy {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 5vw;
+}
+
+.ed-copy h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 6.2vw, 7.2rem);
+  line-height: 0.92 !important;
+  animation: ed-in 1.3s var(--ease) 0.3s both;
+}
+
+.ed-side {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  animation: ed-in 1.3s var(--ease) 0.5s both;
+}
+
+.ed-side p {
+  max-width: 26em;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@keyframes ed-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+.ed-note {
+  position: absolute;
+  top: 84px;
+  right: var(--pad);
+  margin: 0;
+  padding: 0.6em 0.9em;
+  border-radius: 99px;
+  background: rgba(29, 22, 14, 0.08);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ——— What we finished last time ——— */
+
+.pf {
+  --x: 0px;
+  height: 320vh;
+  background: var(--night);
+  color: #f4eee3;
+}
+
+.pf-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(24px, 4vh, 48px);
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(92px, 12vh, 130px) 0 clamp(24px, 5vh, 56px);
+  overflow: hidden;
+}
+
+.pf-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px 5vw;
+  padding: 0 var(--pad);
+}
+
+.pf-head h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 4.8rem);
+}
+
+.pf-head div {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+
+.pf-head p {
+  max-width: 26em;
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.pf-track {
+  display: flex;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--pad);
+  list-style: none;
+  transform: translateX(var(--x));
+  will-change: transform;
+}
+
+.pf-track li {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  height: 100%;
+}
+
+.pf-track figure {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.pf-track li:nth-child(even) figure {
+  aspect-ratio: 4 / 5;
+}
+
+.pf-track img {
+  object-fit: cover;
+}
+
+.pf-track p {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pf-track b {
+  margin-right: 0.8em;
+  color: var(--saffron);
+  font-weight: 600;
+}
+
+/* ——— First in line ——— */
+
+.fs {
+  display: grid;
+  gap: clamp(36px, 5vw, 72px);
+  padding: clamp(96px, 11vw, 170px) var(--pad);
+  background: var(--saffron);
+  color: var(--ink);
+  --em: #fff;
+}
+
+.fs h2 {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 8.6rem);
+}
+
+.fs ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(20px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.fs li {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.fs li b {
+  display: block;
+  margin-bottom: 18px;
+  font-size: clamp(4rem, 9vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+
+.fs h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.fs li p {
+  max-width: 24em;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.fs > .pill {
+  justify-self: start;
+}
+
+/* ——— Phones ——— */
+
+@media (max-width: 820px) {
+  .ed {
+    height: 230vh;
+  }
+
+  .ed-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .ed-copy h1 {
+    font-size: clamp(2.8rem, 13vw, 4.4rem);
+  }
+
+  .ed-fade {
+    background: linear-gradient(to top, var(--ivory) 28%, rgba(244, 238, 227, 0) 62%);
+  }
+
+  .ed-note {
+    top: 76px;
+    left: var(--pad);
+    right: auto;
+  }
+
+  .ed-text {
+    font-size: 24px;
+  }
+
+  .pf {
+    height: 400vh;
+  }
+
+  .pf-head {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-head h2 {
+    font-size: clamp(1.5rem, 6.2vw, 2.2rem);
+  }
+
+  .pf-head p {
+    display: none;
+  }
+
+  .pf-track figure,
+  .pf-track li:nth-child(even) figure {
+    width: 78vw;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .pf-track {
+    align-items: center;
+  }
+
+  .pf-track li {
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+
+  .fs ol {
+    grid-template-columns: 1fr;
+  }
+
+  .fs li b {
+    font-size: 4.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-copy h1,
+  .ed-side {
+    animation: none;
+  }
+
+  .ed {
+    --p: 2;
+  }
+}

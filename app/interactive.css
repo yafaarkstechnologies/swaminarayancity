@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Interactive home sections — built touch-first with generous tap targets.
+   Uses the tokens from lux.css.
+   ========================================================================== */
+
+/* ---------- Find your address ---------- */
+
+.lx-finder {
+  border-top: 1px solid var(--lx-line);
+  background: var(--lx-bg);
+}
+
+.lx-finder-grid,
+.lx-emi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 120px);
+}
+
+.lx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.lx-chip {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--lx-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lx-ink);
+  font-size: 14px;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lx-chip:hover {
+  border-color: var(--lx-ink);
+}
+
+.lx-chip[aria-pressed="true"] {
+  border-color: var(--lx-ink);
+  background: var(--lx-ink);
+  color: var(--lx-bg);
+}
+
+.lx-chip[aria-pressed="true"]::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--lx-red);
+  content: "";
+  vertical-align: middle;
+}
+
+.lx-reset {
+  margin-top: 22px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--lx-muted);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lx-finder-result {
+  min-height: 520px;
+}
+
+.lx-finder-card {
+  display: grid;
+  overflow: hidden;
+  background: var(--lx-paper);
+  animation: lx-rise 0.9s var(--lx-ease) both;
+}
+
+.lx-finder-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.lx-finder-media img {
+  object-fit: cover;
+  filter: saturate(0.82);
+  animation: lx-settle 1.6s var(--lx-ease) both;
+}
+
+.lx-finder-copy {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.lx-finder-copy .lx-label {
+  margin-bottom: 10px;
+}
+
+.lx-finder-copy strong {
+  font-family: var(--lx-display);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.lx-finder-copy small {
+  color: var(--lx-muted);
+  font-size: 13px;
+}
+
+.lx-finder-copy ul {
+  display: grid;
+  gap: 8px;
+  margin-block: 18px 22px;
+  list-style: none;
+}
+
+.lx-finder-copy li {
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.lx-finder-copy li::before {
+  flex: none;
+  width: 12px;
+  height: 1px;
+  margin-top: 11px;
+  background: var(--lx-ink);
+  content: "";
+}
+
+.lx-finder-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 520px;
+  border: 1px dashed var(--lx-line);
+  color: var(--lx-muted);
+  font-family: var(--lx-display);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.lx-finder-empty .lx-dot {
+  margin-bottom: 18px;
+}
+
+.lx-finder-also {
+  margin-top: 18px;
+  color: var(--lx-muted);
+  font-size: 14px;
+}
+
+.lx-finder-also a {
+  border-bottom: 1px solid currentColor;
+  color: var(--lx-ink);
+}
+
+/* ---------- EMI planner ---------- */
+
+.lx-emi {
+  background: var(--lx-bg);
+}
+
+.lx-emi-grid {
+  align-items: stretch;
+}
+
+.lx-emi-fields {
+  display: grid;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.lx-range {
+  display: grid;
+  gap: 14px;
+}
+
+.lx-range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--lx-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lx-range-head output {
+  color: var(--lx-ink);
+  font-family: var(--lx-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* A thin rule with a large, easy-to-grab handle. */
+.lx-range input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lx-range input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--lx-ink) var(--fill), var(--lx-line) var(--fill));
+}
+
+.lx-range input::-moz-range-track {
+  height: 2px;
+  background: var(--lx-line);
+}
+
+.lx-range input::-moz-range-progress {
+  height: 2px;
+  background: var(--lx-ink);
+}
+
+.lx-range input::-webkit-slider-thumb {
+  width: 26px;
+  height: 26px;
+  margin-top: -12px;
+  border: 1px solid var(--lx-ink);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--lx-paper);
+  box-shadow: 0 4px 14px -4px rgba(21, 20, 18, 0.35);
+}
+
+.lx-range input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--lx-ink);
+  border-radius: 50%;
+  background: var(--lx-paper);
+}
+
+.lx-range input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--lx-red);
+  outline-offset: 3px;
+}
+
+.lx-emi-result {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(32px, 5vw, 64px);
+  background: var(--lx-dark);
+  color: var(--lx-bg);
+}
+
+.lx-emi-result strong {
+  font-family: var(--lx-display);
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.lx-emi-result strong small {
+  margin-left: 8px;
+  font-family: var(--lx-text);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+}
+
+.lx-emi-result dl {
+  width: 100%;
+  margin-block: 36px 34px;
+}
+
+.lx-emi-result dl div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 14px;
+  border-top: 1px solid var(--lx-line-light);
+}
+
+.lx-emi-result dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.lx-emi-result dd {
+  font-family: var(--lx-display);
+  font-size: 1.2rem;
+}
+
+.lx-btn-light {
+  background: var(--lx-bg);
+  color: var(--lx-ink);
+}
+
+.lx-btn-light:hover {
+  background: #fff;
+}
+
+.lx-emi-result > p {
+  margin-top: 18px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 900px) {
+  .lx-finder-grid,
+  .lx-emi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lx-finder-result {
+    min-height: 0;
+  }
+
+  .lx-finder-empty {
+    height: 200px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .lx-chip {
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .lx-emi-result strong {
+    font-size: 2.9rem;
+  }
+
+  .lx-emi-result .lx-btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Phone-only shortcut from the chips down to the match. */
+.lx-finder-hint {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lx-finder-hint {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 22px;
+    margin-right: 22px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    font-size: 14px;
+    animation: lx-rise 0.6s var(--lx-ease) both;
+  }
+
+  .lx-finder-result {
+    scroll-margin-top: 90px;
+  }
+}

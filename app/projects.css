@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Projects — three full-height slices of one screen. The slice you hover opens
+   wide and tells its story; the others narrow to a sliver of their image.
+   ========================================================================== */
+
+.lx-slices {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  background: var(--lx-dark);
+  color: var(--lx-bg);
+}
+
+.lx-slices-title {
+  position: absolute;
+  top: clamp(96px, 14vh, 130px);
+  left: var(--lx-gutter);
+  z-index: 3;
+  pointer-events: none;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: lx-slices-in 1.2s var(--lx-ease) both 0.2s;
+}
+
+.lx-page .lx-slices-title {
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  line-height: 1;
+}
+
+.lx-slices-row {
+  display: flex;
+  height: 100%;
+  list-style: none;
+}
+
+.lx-slice {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex-grow 1s var(--lx-ease);
+  animation: lx-slice-rise 1.3s var(--lx-ease) both;
+}
+
+.lx-slice:nth-child(2) { animation-delay: 0.12s; }
+.lx-slice:nth-child(3) { animation-delay: 0.24s; }
+
+.lx-slice + .lx-slice {
+  border-left: 1px solid rgba(246, 243, 238, 0.18);
+}
+
+.lx-slice.is-open {
+  flex-grow: 3.2;
+}
+
+.lx-slice a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  outline-offset: -6px;
+}
+
+.lx-slice img {
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.6s var(--lx-ease), filter 1s ease;
+}
+
+.lx-slice.is-open img {
+  transform: scale(1);
+}
+
+/* The slices you are not looking at settle back. */
+.lx-slices[data-open="one"] .lx-slice:not(.is-open) img {
+  filter: grayscale(0.6) brightness(0.6);
+}
+
+.lx-slice-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 11, 10, 0.88) 0%, rgba(12, 11, 10, 0.2) 50%, rgba(12, 11, 10, 0.45) 100%);
+}
+
+/* Collapsed: the name, set vertically. */
+.lx-slice-name {
+  position: absolute;
+  bottom: clamp(28px, 5vh, 48px);
+  left: clamp(20px, 2vw, 32px);
+  font-family: var(--lx-display);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1;
+  transform: rotate(180deg);
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.lx-slice.is-open .lx-slice-name {
+  opacity: 0;
+}
+
+/* Open: the story. */
+.lx-slice-body {
+  position: absolute;
+  bottom: clamp(32px, 6vh, 64px);
+  left: clamp(28px, 3.4vw, 56px);
+  display: grid;
+  justify-items: start;
+  width: min(34rem, 80%);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.4s ease, transform 0.8s var(--lx-ease);
+  pointer-events: none;
+}
+
+.lx-slice.is-open .lx-slice-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+}
+
+.lx-slice-body small {
+  color: var(--lx-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lx-slice-body strong {
+  margin-top: 12px;
+  font-family: var(--lx-display);
+  font-size: clamp(2.4rem, 4.4vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lx-slice-body em {
+  margin-top: 10px;
+  font-family: var(--lx-display);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  opacity: 0.85;
+}
+
+.lx-slice-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(246, 243, 238, 0.25);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lx-slice-facts span {
+  display: grid;
+  gap: 4px;
+  color: rgba(246, 243, 238, 0.65);
+}
+
+.lx-slice-facts b {
+  color: var(--lx-bg);
+  font-family: var(--lx-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lx-slice-cta {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 26px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lx-slice-cta span {
+  transition: transform 0.5s var(--lx-ease);
+}
+
+.lx-slice a:hover .lx-slice-cta span {
+  transform: translateX(6px);
+}
+
+.lx-slice-note {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: rgba(246, 243, 238, 0.55);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.lx-slice.is-open .lx-slice-note {
+  opacity: 1;
+}
+
+/* Before anything is chosen, all three read as equals with a quiet hint of detail. */
+.lx-slices[data-open="none"] .lx-slice-name {
+  opacity: 1;
+}
+
+@keyframes lx-slice-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lx-slices-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* ---------- Phones: slices stack; tap to open, tap again to enter ---------- */
+
+@media (max-width: 800px) {
+  .lx-slices {
+    height: auto;
+    min-height: 0;
+  }
+
+  .lx-slices-title {
+    top: 96px;
+  }
+
+  .lx-slices-row {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .lx-slice {
+    flex: none;
+    height: 34svh;
+    transition: height 0.9s var(--lx-ease);
+  }
+
+  .lx-slice:first-child {
+    height: calc(34svh + 80px);
+  }
+
+  .lx-slice.is-open {
+    height: 78svh;
+  }
+
+  .lx-slice + .lx-slice {
+    border-top: 1px solid rgba(246, 243, 238, 0.18);
+    border-left: 0;
+  }
+
+  .lx-slice-name {
+    bottom: 22px;
+    left: var(--lx-gutter);
+    font-size: 1.9rem;
+    transform: none;
+    writing-mode: horizontal-tb;
+  }
+
+  .lx-slice-body {
+    left: var(--lx-gutter);
+    width: calc(100% - 2 * var(--lx-gutter));
+  }
+
+  .lx-slice-body strong {
+    font-size: 2.6rem;
+    white-space: normal;
+  }
+
+}
+
+@media (max-width: 800px) and (hover: none) {
+  .lx-slice-name::after {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--lx-text);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+    content: "Tap to open";
+    text-transform: uppercase;
+  }
+
+  .lx-slice-cta::after {
+    content: " · tap again";
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-slice,
+  .lx-slices-title {
+    animation: none;
+  }
+}
+
+.lx-delivered {
+  margin-top: 0;
+  padding-top: clamp(28px, 5vh, 48px);
+}
+
+/* ==========================================================================
+   Tower rise — scroll climbs the floors: the photo pans from street to sky,
+   the lift car rises in its shaft and each landing shows what lives there.
+   ========================================================================== */
+
+.lx-rise {
+  position: relative;
+  height: 420vh;
+  background: var(--lx-dark);
+  color: var(--lx-bg);
+}
+
+.lx-rise-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.lx-rise-view {
+  position: relative;
+  overflow: hidden;
+}
+
+.lx-rise-view img {
+  object-fit: cover;
+  transform: scale(calc(1.7 - var(--p, 0) * 0.45));
+  transform-origin: 50% calc(100% - var(--p, 0) * 100%);
+  will-change: transform;
+}
+
+.lx-rise-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(18, 17, 15, 0) 70%, rgba(18, 17, 15, 0.9) 100%),
+    linear-gradient(to top, rgba(18, 17, 15, calc(0.55 - var(--p, 0) * 0.5)) 0%, rgba(18, 17, 15, 0) 60%);
+}
+
+.lx-rise-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  gap: clamp(28px, 5vh, 56px) clamp(24px, 3vw, 44px);
+  padding: 90px var(--lx-gutter) 60px clamp(32px, 4vw, 70px);
+}
+
+.lx-rise-floor {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.lx-rise-floor span {
+  font-family: var(--lx-display);
+  font-size: clamp(6rem, 13vw, 12rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+}
+
+.lx-rise-floor small {
+  color: rgba(246, 243, 238, 0.55);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lx-rise-floor small:first-child {
+  align-self: flex-start;
+  margin-top: 1em;
+  color: var(--lx-gold);
+}
+
+.lx-rise-shaft {
+  position: relative;
+  width: 12px;
+  height: clamp(200px, 36vh, 340px);
+}
+
+.lx-rise-shaft::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(246, 243, 238, 0.25);
+  content: "";
+}
+
+.lx-rise-shaft b {
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 -3px -3px;
+  border-radius: 50%;
+  background: rgba(246, 243, 238, 0.5);
+}
+
+.lx-rise-car {
+  position: absolute;
+  bottom: calc(var(--p, 0) * 100%);
+  left: 0;
+  width: 12px;
+  height: 26px;
+  margin-bottom: -13px;
+  border-radius: 3px;
+  background: var(--lx-red);
+  box-shadow: 0 0 24px rgba(224, 32, 42, 0.6);
+}
+
+.lx-rise-stops {
+  position: relative;
+  align-self: center;
+  min-height: 9rem;
+  list-style: none;
+}
+
+.lx-rise-stop {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.5s ease, transform 0.8s var(--lx-ease);
+}
+
+.lx-rise-stop.is-past {
+  transform: translateY(-40px);
+}
+
+.lx-rise-stop.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+.lx-rise-stop h3 {
+  font-family: var(--lx-display);
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.lx-rise-stop p {
+  max-width: 24rem;
+  margin-top: 10px;
+  color: rgba(246, 243, 238, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .lx-rise {
+    height: 380vh;
+  }
+
+  .lx-rise-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .lx-rise-sky {
+    background: linear-gradient(to bottom, rgba(18, 17, 15, 0) 55%, rgba(18, 17, 15, 1) 100%);
+  }
+
+  .lx-rise-panel {
+    grid-template-rows: auto auto;
+    gap: 16px 20px;
+    margin-top: -120px;
+    padding: 0 var(--lx-gutter) 36px;
+    position: relative;
+  }
+
+  .lx-rise-floor span {
+    font-size: 5.4rem;
+  }
+
+  .lx-rise-shaft {
+    height: 150px;
+  }
+
+  .lx-rise-stops {
+    min-height: 8rem;
+  }
+}

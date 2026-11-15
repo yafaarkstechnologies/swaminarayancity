@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Reasons to call it home — an editorial mosaic. Desktop: a bento grid of
+   mixed-size image tiles; hover zooms the image and reveals a line of copy.
+   Phones: a swipeable row of snapping cards.
+   ========================================================================== */
+
+.lx-mosaic {
+  background: var(--lx-paper);
+}
+
+.lx-mosaic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.lx-page .lx-mosaic-head h2 {
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+}
+
+.lx-mosaic-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lx-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lx-mosaic-hint::before {
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.lx-mosaic-hint .is-touch {
+  display: none;
+}
+
+/* ---------- The mosaic ---------- */
+
+.lx-mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(220px, 28vh, 300px);
+  grid-auto-flow: dense;
+  gap: clamp(8px, 1vw, 14px);
+  width: min(100% - 2 * var(--lx-gutter), 1400px);
+  margin-inline: auto;
+  list-style: none;
+}
+
+.lx-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--lx-dark);
+  color: var(--lx-bg);
+}
+
+.lx-tile.is-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.lx-tile.is-wide {
+  grid-column: span 2;
+}
+
+.lx-tile.is-tall {
+  grid-row: span 2;
+}
+
+.lx-tile img {
+  object-fit: cover;
+  filter: saturate(0.9);
+  transition: transform 1.6s var(--lx-ease), filter 0.8s ease;
+}
+
+.lx-tile:hover img {
+  filter: saturate(1);
+  transform: scale(1.06);
+}
+
+.lx-tile-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18, 17, 15, 0.82) 0%, rgba(18, 17, 15, 0.1) 55%, rgba(18, 17, 15, 0) 100%);
+  transition: background 0.6s ease;
+}
+
+.lx-tile:hover .lx-tile-shade {
+  background: linear-gradient(to top, rgba(18, 17, 15, 0.9) 0%, rgba(18, 17, 15, 0.25) 65%, rgba(18, 17, 15, 0.05) 100%);
+}
+
+.lx-tile-copy {
+  position: absolute;
+  right: clamp(16px, 1.8vw, 28px);
+  bottom: clamp(16px, 1.8vw, 26px);
+  left: clamp(16px, 1.8vw, 28px);
+}
+
+.lx-tile-copy strong {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-family: var(--lx-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.lx-tile-copy strong.is-number {
+  font-size: clamp(3rem, 4.6vw, 4.6rem);
+}
+
+.lx-tile-copy strong.is-word {
+  font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+  font-style: italic;
+}
+
+.lx-tile.is-hero .lx-tile-copy strong.is-word {
+  font-size: clamp(2.8rem, 4.4vw, 4.6rem);
+}
+
+.lx-tile-copy small {
+  margin-left: 0.25em;
+  font-family: var(--lx-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lx-tile-copy h3 {
+  max-width: 26rem;
+  font-family: var(--lx-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+
+.lx-tile-copy p {
+  max-width: 26rem;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0;
+  transition: max-height 0.6s var(--lx-ease), opacity 0.5s ease, margin 0.6s var(--lx-ease);
+}
+
+.lx-tile:hover .lx-tile-copy p {
+  max-height: 3em;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+.lx-mosaic > .lx-fine {
+  margin-top: 28px;
+}
+
+/* ---------- Phones: a swipeable row of cards ---------- */
+
+@media (max-width: 800px), (hover: none) {
+  .lx-mosaic-hint .is-desk {
+    display: none;
+  }
+
+  .lx-mosaic-hint .is-touch {
+    display: inline;
+  }
+
+  .lx-tile-copy p {
+    max-height: none;
+    margin-top: 6px;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 800px) {
+  .lx-mosaic-grid {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding-inline: var(--lx-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--lx-gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lx-mosaic-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lx-tile,
+  .lx-tile.is-hero,
+  .lx-tile.is-wide,
+  .lx-tile.is-tall {
+    flex: none;
+    width: 78vw;
+    height: min(62svh, 520px);
+    scroll-snap-align: start;
+  }
+
+  .lx-tile-copy strong.is-word,
+  .lx-tile.is-hero .lx-tile-copy strong.is-word {
+    font-size: 2.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-tile img,
+  .lx-tile-copy p {
+    transition: none;
+  }
+}

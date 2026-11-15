@@ -1,0 +1,175 @@
+/* ---------- Video hero (Swaminarayan City) ---------- */
+
+.cb-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The film carries its own motion, so it only needs a touch more shade for the title. */
+.cb-hero-film .cb-hero-shade {
+  background:
+    linear-gradient(to bottom, rgba(10, 8, 6, 0.62) 0%, rgba(10, 8, 6, 0.08) 40%),
+    linear-gradient(to top, rgba(10, 8, 6, 0.66) 0%, rgba(10, 8, 6, 0) 34%);
+}
+
+/* ---------- Flagship (group home) ---------- */
+
+.fs {
+  padding: clamp(90px, 14vh, 150px) 0;
+  background: var(--cb-ivory);
+}
+
+.fs-inner {
+  width: min(100% - 2 * var(--cb-gutter), 1180px);
+  margin: 0 auto;
+}
+
+.fs-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border: 1px solid var(--cb-line);
+  background: #fffdf8;
+}
+
+.fs-photo {
+  position: relative;
+  display: block;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.fs-photo img {
+  object-fit: cover;
+  transition: transform 1.2s var(--cb-ease);
+}
+
+.fs-photo:hover img,
+.fs-photo:focus-visible img {
+  transform: scale(1.04);
+}
+
+.fs-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 4.5vw, 64px);
+}
+
+.fs-loc {
+  margin: 0 0 14px;
+  color: var(--cb-gold-deep);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cb-root .fs-body h2 {
+  margin: 0;
+  color: var(--cb-maroon);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  line-height: 1;
+}
+
+.fs-body h2 em {
+  color: var(--cb-gold-deep);
+}
+
+.fs-tagline {
+  margin: 14px 0 0;
+  color: var(--cb-ink);
+  font-family: var(--cb-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.fs-copy {
+  margin: 16px 0 0;
+  color: var(--cb-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.fs-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 26px 0 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--cb-line);
+  border-bottom: 1px solid var(--cb-line);
+}
+
+.fs-facts dt {
+  color: var(--cb-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fs-facts dd {
+  margin: 6px 0 0;
+  color: var(--cb-ink);
+  font-family: var(--cb-serif);
+  font-size: 1.3rem;
+}
+
+.fs-list {
+  display: grid;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fs-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--cb-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fs-list li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 7px;
+  height: 1px;
+  background: var(--cb-gold);
+  content: "";
+}
+
+.fs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+  .fs-card {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 520px) {
+  .fs-facts {
+    gap: 14px 16px;
+  }
+
+  .fs-actions .cb-btn {
+    width: 100%;
+  }
+}
