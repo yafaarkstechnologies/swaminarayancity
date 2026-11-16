@@ -198,7 +198,7 @@ export function Blind({ day, night }: { day: string; night: string }) {
  * The clubhouse's front doors, at night, filling the screen. Scrolling swings the two leaves open into the
  * lobby, where the gold dome and the chandelier wait, and then the invitation to come in.
  */
-export function Doors({ door, inside, href }: { door: string; inside: string; href: string }) {
+export function Doors({ door, doorTall, inside, href }: { door: string; doorTall?: string; inside: string; href: string }) {
   const open = useGallery();
   const ref = useScrolled<HTMLElement>((p, el) => {
     el.style.setProperty("--o", smooth(clamp((p - 0.08) / 0.55, 0, 1)).toFixed(4));
@@ -209,7 +209,7 @@ export function Doors({ door, inside, href }: { door: string; inside: string; hr
   const leaf = (side: "l" | "r") => (
     <div className={"drs-leaf is-" + side}>
       <div className="drs-pic" style={{ backgroundColor: d.c }}>
-        <Image src={d.src} alt={side === "l" ? d.alt : ""} fill sizes="100vw" quality={85} />
+        <Photo id={door} tall={doorTall} sizes="100vw" quality={85} decorative={side === "r"} />
       </div>
     </div>
   );
@@ -249,50 +249,65 @@ export function Doors({ door, inside, href }: { door: string; inside: string; hr
 
 /* ——— Swaminarayan City hero ——— */
 
+type Go = { href: string; label: string };
+
 /**
- * The township's opening: the aerial of the master plan playing in a large frame, with the Swaminarayan
- * City logo, in its own orange and blue, on an ivory panel cut into the frame's corner. On a phone the tall
- * cut of the film fills the screen and the panel becomes a card at its foot, carrying the call to visit.
+ * The township's opening: the aerial of the master plan from the 2023 film fills the screen (a tall cut on
+ * phones), with the promise set large in its darker ground, the Swaminarayan City logo in its own orange and
+ * blue on an ivory plate, and the figures to the side. Scrolling draws the film in to a rounded frame on
+ * ivory, which hands over to the section below.
  */
-export function CityHero({ line, facts, cta }: { line: string; facts: string[][]; cta: { href: string; label: string } }) {
+export function CityHero({ line, facts, cta, more }: { line: string; facts: string[][]; cta: Go; more?: Go }) {
   const video = useRef<HTMLVideoElement>(null);
+  const ref = useScrolled<HTMLElement>((p, el) => {
+    el.style.setProperty("--e", smooth(clamp(p / 0.85, 0, 1)).toFixed(4));
+  });
 
   useEffect(() => {
     const v = video.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.src = window.matchMedia(PHONE).matches ? "/film/aerial-tall.mp4" : "/film/aerial.mp4";
+    v.src = window.matchMedia(PHONE).matches ? "/film/city-tall.mp4" : "/film/city-wide.mp4";
     v.play().catch(() => {});
   }, []);
 
   return (
-    <section className="cth" data-ground="dark" aria-labelledby="cth-title">
-      <div className="cth-frame">
-        <video ref={video} className="cth-film" muted loop playsInline preload="none" poster="/film/aerial-poster.webp" aria-hidden="true" tabIndex={-1} />
-        <div className="cth-shade" />
-        <p className="cth-note">Artist’s impression of the master plan</p>
-        <div className="cth-foot">
-          <dl>
-            {facts.map(([value, label]) => (
-              <div key={label}>
-                <dt>{value}</dt>
-                <dd>{label}</dd>
-              </div>
-            ))}
-          </dl>
-          <a className="pill" href={cta.href}>
-            {cta.label}
-          </a>
+    <section className="cy" ref={ref} data-ground="dark" aria-labelledby="cy-title">
+      <div className="cy-stage">
+        <div className="cy-frame">
+          <video ref={video} className="cy-film" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+          <div className="cy-shade" />
+          <p className="cy-note">Artist’s impression, from our 2023 film</p>
+          <div className="cy-over">
+            <h1 id="cy-title" className="cy-plate">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/sc-logo.webp" alt="Swaminarayan City, Dombivli (W)" width={840} height={306} />
+            </h1>
+            <p className="cy-big">
+              A city of its own,
+              <br />
+              <em>beside the river.</em>
+            </p>
+            <p className="cy-line">{line}</p>
+            <dl className="cy-facts">
+              {facts.map(([value, label]) => (
+                <div key={label}>
+                  <dt>{value}</dt>
+                  <dd>{label}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="cy-go">
+              <a className="cy-cta" href={cta.href}>
+                {cta.label}
+              </a>
+              {more && (
+                <Link className="pill" href={more.href}>
+                  {more.label}
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="cth-card" data-ground="light">
-        <h1 id="cth-title">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/sc-logo.webp" alt="Swaminarayan City, Dombivli (W)" width={840} height={306} />
-        </h1>
-        <p>{line}</p>
-        <a className="pill is-solid cth-go" href={cta.href}>
-          {cta.label}
-        </a>
       </div>
     </section>
   );

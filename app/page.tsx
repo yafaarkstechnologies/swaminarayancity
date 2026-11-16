@@ -55,7 +55,7 @@ export default function HomePage() {
         </Link>
       </Intro>
 
-      <Doors door="181944" inside="182526" href={CLUB} />
+      <Doors door="181944d" doorTall="181944dt" inside="182526" href={CLUB} />
 
       <Wall />
 

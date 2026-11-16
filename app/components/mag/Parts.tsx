@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { email, mapUrl, phone, rera, shot } from "../../lib/shoot";
+import { email, mapUrl, phone, rera, shot, twin } from "../../lib/shoot";
 import { CITY, CLUB, EAST, HOMES } from "../../lib/site";
 import Enquiry from "./Enquiry";
 import Logo from "./Logo";
@@ -85,7 +84,7 @@ export function Visit({ title, copy, project, photo = "182200" }: { title: React
   return (
     <section className="vs" data-ground="dark" id="visit" aria-labelledby="visit-title">
       <div className="vs-back" style={{ backgroundColor: back.c }}>
-        <Image src={back.src} alt="" fill sizes="100vw" quality={80} />
+        <Photo id={photo} tall={twin(photo)} sizes="100vw" quality={80} decorative />
       </div>
       <div className="vs-grid">
         <div>

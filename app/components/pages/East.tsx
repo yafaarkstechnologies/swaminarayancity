@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useRef } from "react";
-import { shot } from "../../lib/shoot";
+import { shot, twin } from "../../lib/shoot";
+import Photo from "../mag/Photo";
 import { CITY } from "../../lib/site";
 import { part, useScrolled } from "../../lib/useScrolled";
 
@@ -170,7 +170,7 @@ export function Proof() {
             return (
               <li key={item.id}>
                 <figure style={{ backgroundColor: s.c }}>
-                  <Image src={s.src} alt={s.alt} fill sizes="(max-width: 820px) 80vw, 38vw" quality={80} />
+                  <Photo id={s.id} tall={twin(s.id)} sizes="(max-width: 820px) 80vw, 38vw" quality={80} />
                 </figure>
                 <p>
                   <b>{String(n + 1).padStart(2, "0")}</b>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useEffect, useRef } from "react";
-import { shot } from "../../lib/shoot";
+import { shot, twin } from "../../lib/shoot";
 import { part, useAfterLoad, useScrolled } from "../../lib/useScrolled";
 import Photo from "../mag/Photo";
 
@@ -159,7 +159,7 @@ export function Since({ years }: { years: string[][] }) {
               <p>{line}</p>
               {n === years.length - 1 && (
                 <figure style={{ backgroundColor: today.c }}>
-                  <Image src={today.src} alt={today.alt} fill sizes="(max-width: 820px) 80vw, 40vw" quality={80} />
+                  <Photo id={today.id} tall={twin(today.id)} sizes="(max-width: 820px) 80vw, 40vw" quality={80} />
                 </figure>
               )}
             </li>
@@ -265,7 +265,7 @@ export function Addresses({ city, east }: { city: string; east: string }) {
       <div className="ad-row">
         <Link href={city} className="ad-card is-city">
           <span className="ad-img" style={{ backgroundColor: s.c }}>
-            <Image src={s.src} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" quality={80} />
+            <Photo id={s.id} tall={twin(s.id)} sizes="(max-width: 820px) 100vw, 50vw" quality={80} decorative />
           </span>
           <span className="ad-logo">
             <Image src="/brand/sc-logo.png" alt="Swaminarayan City" width={1400} height={510} sizes="200px" />

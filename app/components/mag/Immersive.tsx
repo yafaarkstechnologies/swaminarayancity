@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
-import { shot, spaces } from "../../lib/shoot";
+import { shot, spaces, twin } from "../../lib/shoot";
+import Photo from "./Photo";
 import { useGallery } from "./Gallery";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -306,7 +307,7 @@ export function Duo({ city, east }: { city: string; east: string }) {
             Tap to open
           </span>
           <span className="duo-img" style={{ backgroundColor: c.c }}>
-            <Image src={c.src} alt={c.alt} fill sizes="(max-width: 820px) 100vw, 60vw" quality={85} />
+            <Photo id={c.id} tall={twin(c.id)} sizes="(max-width: 820px) 100vw, 60vw" quality={85} />
           </span>
           <span className="duo-copy">
             {/* eslint-disable-next-line @next/next/no-img-element */}

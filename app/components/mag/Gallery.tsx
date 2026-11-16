@@ -1,8 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { shot, spaces } from "../../lib/shoot";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { forPhone, shot, spaces } from "../../lib/shoot";
+
+const PHONE = "(max-width: 820px)";
+const watchPhone = (change: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+};
 
 type Open = { space: number; photo: number };
 const GalleryContext = createContext<(spaceId: string) => void>(() => {});
@@ -58,8 +65,11 @@ export function GalleryProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, step]);
 
+  // Phones show the portrait photograph of a subject where the shoot has one.
+  const narrow = useSyncExternalStore(watchPhone, () => window.matchMedia(PHONE).matches, () => false);
   const space = open ? spaces[open.space] : null;
-  const photo = open && space ? shot(space.ids[open.photo]) : null;
+  const pick = (id: string) => (narrow && space ? forPhone(space, id) : id);
+  const photo = open && space ? shot(pick(space.ids[open.photo])) : null;
 
   return (
     <GalleryContext.Provider value={show}>
@@ -97,7 +107,7 @@ export function GalleryProvider({ children }: { children: ReactNode }) {
                 {space.ids.map((id, n) => (
                   <li key={id}>
                     <button type="button" aria-label={"Photograph " + (n + 1)} aria-current={n === open.photo} onClick={() => setOpen({ space: open.space, photo: n })}>
-                      <Image src={shot(id).src} alt="" fill sizes="80px" quality={75} />
+                      <Image src={shot(pick(id)).src} alt="" fill sizes="80px" quality={75} loading="eager" />
                     </button>
                   </li>
                 ))}

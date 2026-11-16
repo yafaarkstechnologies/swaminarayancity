@@ -47,6 +47,8 @@ const words: Record<string, [string, string]> = {
   "175505": ["Sun, river, road", "The sun setting over the river and an elevated road, seen from a balcony in the towers"],
   "180141": ["The clubhouse and the river", "The clubhouse seen from high in the towers, with wetlands and the river beyond"],
   "181944": ["Swaminarayan City", "The lit Swaminarayan City sign above the glass entrance doors at night"],
+  "181944d": ["The clubhouse doors", "The clubhouse's tall glass front doors with wrought-iron panels, lit from inside at night"],
+  "181944dt": ["The clubhouse doors", "The clubhouse's tall glass front doors with wrought-iron panels, lit from inside at night"],
   "182327": ["The lobby doors", "Tall ornate glass doors opening onto the lobby's inlaid marble floor"],
   "183122": ["Under the chandelier", "The lobby chandelier seen from directly below against the gold dome"],
   "155745": ["The corridor to Hidden Oak", "A long corridor with a timber floor and arched frosted-glass windows on both sides"],
@@ -132,13 +134,14 @@ function clock(id: string) {
   return (h > 12 ? h - 12 : h) + ":" + id.slice(2, 4) + " pm";
 }
 
-const data = manifest as Record<string, { w: number; h: number; c: string; ai?: boolean }>;
+// `v` counts re-edits of a photograph: each one gets a new file name, so no cache keeps showing the old edit.
+const data = manifest as Record<string, { w: number; h: number; c: string; ai?: boolean; v?: number }>;
 
 export const shots: Shot[] = Object.keys(data)
   .sort()
   .map((id) => ({
     id,
-    src: "/shoot/" + id + ".webp",
+    src: "/shoot/" + id + (data[id].v ? "-" + data[id].v : "") + ".webp",
     w: data[id].w,
     h: data[id].h,
     c: data[id].c,
@@ -162,39 +165,113 @@ export const phone = { label: "+91 22 4890 0105", href: "tel:+912248900105" };
 export const email = "sales@swaminarayancity.com";
 export const mapUrl = "https://www.google.com/maps/search/?api=1&query=Swaminarayan%20City%20Dombivli";
 
-export type Space = { id: string; name: string; line: string; ids: string[] };
+/**
+ * A place in the township. `ids` holds one photograph per subject (no two of the same view), in the order
+ * the gallery shows them. `phone` pairs a landscape photograph with a portrait one of the same subject,
+ * which phones show instead.
+ */
+export type Space = { id: string; name: string; line: string; ids: string[]; phone?: Record<string, string> };
 
-/** The township, place by place. Between them these hold every photograph; the first of each opens its gallery. */
+/** The township, place by place; the first photograph of each opens its gallery. */
 export const spaces: Space[] = [
-  { id: "arrival", name: "Arrival", line: "The forecourt, the lion fountain and the porch", ids: ["182100", "181126", "181107", "181107n", "180141", "164302", "182156", "180150", "181129", "181944", "181948", "182157", "182200"] },
-  { id: "lobby", name: "The Lobby", line: "Inlaid marble, a gold dome and the rotunda", ids: ["182645", "182526", "182431", "183122", "182327", "182939"] },
-  { id: "cinema", name: "The Cinema", line: "Tiered recliners in red cove light", ids: ["162750", "162623", "162622", "162851", "162916", "162929", "170014", "170006"] },
+  {
+    id: "arrival",
+    name: "Arrival",
+    line: "The forecourt, the lion fountain and the porch",
+    ids: ["182100", "181107", "181107n", "180150", "181129", "181944"],
+    phone: { "182100": "182156", "181107": "181126", "181944": "181944dt" },
+  },
+  {
+    id: "lobby",
+    name: "The Lobby",
+    line: "Inlaid marble, a gold dome and the rotunda",
+    ids: ["182645", "182526", "182431", "183122", "182327"],
+  },
+  {
+    id: "cinema",
+    name: "The Cinema",
+    line: "Tiered recliners in red cove light",
+    ids: ["162929", "162916", "162851", "170014"],
+    phone: { "162929": "162623", "170014": "170006" },
+  },
   {
     id: "fitness",
     name: "Fitness Club",
     line: "Cardio and strength along a wall of windows",
-    ids: ["171046", "172133", "172127", "171041", "172120", "172213", "172200", "171048", "172156", "172015", "171058", "171137", "172038", "172101", "172036", "172216", "172218", "172041", "172923", "173058", "172920", "173217", "173219"],
+    ids: ["171041", "172127", "172923", "173217"],
+    phone: { "171041": "171048", "172923": "172920" },
   },
-  { id: "spa", name: "The Spa", line: "Jacuzzi rooms, a sauna and a mosaic niche", ids: ["171811", "171944", "171258", "171412", "171959", "171600", "171716", "171226"] },
-  { id: "games", name: "Games Club", line: "Billiards, table tennis, foosball and chess", ids: ["164935", "165351", "164332", "165223", "164927", "164920", "164257", "165639", "165456", "165736"] },
-  { id: "music", name: "Music Room", line: "A stage, a kit and keys", ids: ["163904", "163443", "163849", "163842", "163837", "163814"] },
-  { id: "kids", name: "Children’s Room", line: "A ball pool, slides and a climbing frame", ids: ["164727", "164737", "164755", "164551", "164739"] },
-  { id: "library", name: "Library & Work Lounge", line: "Bookcases and shared desks", ids: ["163941", "163945"] },
-  { id: "dance", name: "Dance Studio", line: "A mirror, a wall of arches and stage lights", ids: ["162221", "162255", "162128", "162230", "162411"] },
+  {
+    id: "spa",
+    name: "The Spa",
+    line: "Jacuzzi rooms, a sauna and a mosaic niche",
+    ids: ["171811", "171258", "171226"],
+    phone: { "171811": "171412", "171258": "171944" },
+  },
+  {
+    id: "games",
+    name: "Games Club",
+    line: "Billiards, table tennis, foosball and chess",
+    ids: ["164935", "164332", "165639"],
+    phone: { "164935": "164920", "164332": "164257", "165639": "165456" },
+  },
+  {
+    id: "music",
+    name: "Music Room",
+    line: "A stage, a kit and keys",
+    ids: ["163904", "163842", "163443"],
+    phone: { "163904": "163814", "163842": "163849" },
+  },
+  {
+    id: "kids",
+    name: "Children’s Room",
+    line: "A ball pool, slides and a climbing frame",
+    ids: ["164739", "164727"],
+    phone: { "164739": "164551", "164727": "164737" },
+  },
+  { id: "library", name: "Library & Work Lounge", line: "Bookcases and shared desks", ids: ["163941"], phone: { "163941": "163945" } },
+  {
+    id: "dance",
+    name: "Dance Studio",
+    line: "A mirror, a wall of arches and stage lights",
+    ids: ["162221"],
+    phone: { "162221": "162255" },
+  },
   { id: "banquet", name: "Banquet Hall", line: "Marble, arches and three chandeliers", ids: ["161735"] },
-  { id: "oak", name: "Hidden Oak & the Lawn", line: "The restaurant, and a garden facing the sunset", ids: ["160738", "160744", "160930", "160905", "161059", "160934", "155832", "155745", "155742", "160057", "173952", "174005", "174014"] },
+  {
+    id: "oak",
+    name: "Hidden Oak & the Lawn",
+    line: "The restaurant, and a garden facing the sunset",
+    ids: ["160738", "160930", "161059", "160057", "173952"],
+    phone: { "160738": "160744", "160930": "160905", "160057": "155832", "173952": "174005" },
+  },
   {
     id: "river",
     name: "The River & the Towers",
     line: "The view from the homes going up",
-    ids: ["175605", "175613", "175505", "173534", "173536", "175555", "175606", "175608", "175954", "180007", "180018", "180056", "180027", "180027n", "173544", "175632"],
+    ids: ["175613", "175606", "173534", "180027", "180027n", "173544"],
+    phone: { "175613": "175605", "175606": "175555", "180027": "180056", "173544": "175632" },
   },
 ];
 
-/** A place's two lead photographs: the landscape one for wide screens and the portrait one for phones. */
+// Portrait twins of photographs that are not in a gallery.
+const moreTwins: Record<string, string> = { "182200": "182157", "175954": "175505", "162622": "162623" };
+
+/** The portrait photograph of the same subject as a landscape one, for phones, if the shoot has one. */
+export function twin(id: string): string | undefined {
+  for (const space of spaces) if (space.phone?.[id]) return space.phone[id];
+  return moreTwins[id];
+}
+
+/** The photograph a phone shows for one of a place's photographs: its portrait twin if it has one. */
+export function forPhone(space: Space, id: string) {
+  return space.phone?.[id] ?? id;
+}
+
 export function lead(space: Space) {
   const all = space.ids.map(shot);
   const wide = all.find((s) => s.w > s.h) ?? all[0];
-  const tall = all.find((s) => s.h > s.w) ?? all[0];
+  const pair = space.phone?.[wide.id];
+  const tall = pair ? shot(pair) : (all.find((s) => s.h > s.w) ?? all[0]);
   return { wide, tall, rest: all.filter((s) => s !== wide && s !== tall) };
 }

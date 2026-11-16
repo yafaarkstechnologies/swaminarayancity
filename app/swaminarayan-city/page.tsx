@@ -26,6 +26,7 @@ export default function CityPage() {
           ["0 min", "To the station"],
         ]}
         cta={{ href: "#visit", label: "Book a site visit" }}
+        more={{ href: HOMES, label: "See the homes" }}
       />
 
       <div className="over" data-ground="light">

@@ -679,16 +679,19 @@
   "from": "20261028_182431.jpg"
  },
  "182526": {
-  "w": 1800,
-  "h": 2400,
-  "c": "#8c6331",
-  "from": "IMG_4010.HEIC"
+  "w": 2400,
+  "h": 3200,
+  "c": "#836135",
+  "from": "main edit/lobby/IMG_4010.HEIC",
+  "v": 2
  },
  "182645": {
   "w": 2400,
-  "h": 1351,
-  "c": "#47433f",
-  "from": "20261028_182645.jpg"
+  "h": 1290,
+  "c": "#3f3b36",
+  "from": "main edit/lobby/restraunt (6).jpg",
+  "v": 2,
+  "ai": true
  },
  "182939": {
   "w": 1800,
@@ -701,5 +704,17 @@
   "h": 2095,
   "c": "#8f7f6f",
   "from": "main edit/lobby/loby (2).jpg"
+ },
+ "181944d": {
+  "w": 2400,
+  "h": 959,
+  "c": "#4f4e48",
+  "from": "main edit/club house/club house main gate.jpg"
+ },
+ "181944dt": {
+  "w": 1136,
+  "h": 1516,
+  "c": "#595b59",
+  "from": "main edit/club house/club house main gate.jpg"
  }
 }

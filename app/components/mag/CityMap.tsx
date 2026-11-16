@@ -16,13 +16,42 @@ import { mapUrl } from "../../lib/shoot";
 /** [longitude, latitude] */
 const HOME: [number, number] = [73.0718, 19.2279];
 
-type Place = { name: string; minutes: number; note: string; at: [number, number]; route?: keyof typeof routes };
+type Place = {
+  name: string;
+  minutes: number;
+  note: string;
+  at: [number, number];
+  route?: keyof typeof routes;
+};
 
 const places: Place[] = [
-  { name: "Nav Dombivli station", minutes: 0, note: "Within the premises", at: HOME },
-  { name: "Kopar station", minutes: 3, note: "Central line, and the Diva–Vasai line", at: [73.07886, 19.21242], route: "kopar" },
-  { name: "Dombivli station", minutes: 5, note: "Fast trains to Mumbai", at: [73.08614, 19.21805], route: "dombivli" },
-  { name: "Thane · Viviana Mall", minutes: 15, note: "Shopping, offices and the city", at: [72.9716, 19.20873], route: "thane" },
+  {
+    name: "Nav Dombivli station",
+    minutes: 0,
+    note: "Within the premises",
+    at: HOME,
+  },
+  {
+    name: "Kopar station",
+    minutes: 3,
+    note: "Central line, and the Diva–Vasai line",
+    at: [73.07886, 19.21242],
+    route: "kopar",
+  },
+  {
+    name: "Dombivli station",
+    minutes: 5,
+    note: "Fast trains to Mumbai",
+    at: [73.08614, 19.21805],
+    route: "dombivli",
+  },
+  {
+    name: "Thane · Viviana Mall",
+    minutes: 15,
+    note: "Shopping, offices and the city",
+    at: [72.9716, 19.20873],
+    route: "thane",
+  },
 ];
 
 /** Driving directions from the township to a place, in Google Maps. */
@@ -31,7 +60,14 @@ function directions(place: Place) {
   return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + HOME[1] + "," + HOME[0] + "&destination=" + place.at[1] + "," + place.at[0];
 }
 
-const empty = { type: "Feature" as const, properties: {}, geometry: { type: "LineString" as const, coordinates: [] as [number, number][] } };
+const empty = {
+  type: "Feature" as const,
+  properties: {},
+  geometry: {
+    type: "LineString" as const,
+    coordinates: [] as [number, number][],
+  },
+};
 
 /** The first `t` (0 → 1) of a line, by length, ending exactly at that point. */
 function partOf(line: [number, number][], t: number): [number, number][] {
@@ -98,10 +134,11 @@ export default function CityMap({ coming }: { coming: string[] }) {
             pitch: 38,
             bearing: -12,
             cooperativeGestures: true,
-            attributionControl: { compact: true },
+            attributionControl: false,
           });
           map.current = m;
-          m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
+          m.addControl(new lib.AttributionControl({ compact: true }), phone ? "top-right" : "bottom-right");
+          if (!phone) m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
           m.on("style.load", () => {
             for (const layer of m.getStyle().layers) {
               for (const [match, prop, value] of paint) {
@@ -141,11 +178,47 @@ export default function CityMap({ coming }: { coming: string[] }) {
 
             // The road route: a soft glow, a white casing, the blue line, and a dot travelling along it.
             m.addSource("route", { type: "geojson", data: empty });
-            m.addSource("head", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-            m.addLayer({ id: "route-glow", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#015e9a", "line-width": 16, "line-opacity": 0.14, "line-blur": 6 } });
-            m.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 8 } });
-            m.addLayer({ id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#015e9a", "line-width": 4.5 } });
-            m.addLayer({ id: "head", type: "circle", source: "head", paint: { "circle-radius": 7, "circle-color": "#f7941d", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3 } });
+            m.addSource("head", {
+              type: "geojson",
+              data: { type: "FeatureCollection", features: [] },
+            });
+            m.addLayer({
+              id: "route-glow",
+              type: "line",
+              source: "route",
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: {
+                "line-color": "#015e9a",
+                "line-width": 16,
+                "line-opacity": 0.14,
+                "line-blur": 6,
+              },
+            });
+            m.addLayer({
+              id: "route-casing",
+              type: "line",
+              source: "route",
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: { "line-color": "#ffffff", "line-width": 8 },
+            });
+            m.addLayer({
+              id: "route",
+              type: "line",
+              source: "route",
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: { "line-color": "#015e9a", "line-width": 4.5 },
+            });
+            m.addLayer({
+              id: "head",
+              type: "circle",
+              source: "head",
+              paint: {
+                "circle-radius": 7,
+                "circle-color": "#f7941d",
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 3,
+              },
+            });
 
             const home = document.createElement("div");
             home.className = "mp-home";
@@ -159,8 +232,19 @@ export default function CityMap({ coming }: { coming: string[] }) {
               pin.dataset.n = String(n);
               pin.innerHTML = "<span><b>" + place.minutes + " min</b>" + place.name + "</span><i></i>";
               pin.addEventListener("click", () => setOn(n));
-              pins.current.push(new lib.Marker({ element: pin, anchor: "bottom", offset: [0, 7] }).setLngLat(place.at).addTo(m));
+              pins.current.push(
+                new lib.Marker({
+                  element: pin,
+                  anchor: "bottom",
+                  offset: [0, 7],
+                })
+                  .setLngLat(place.at)
+                  .addTo(m),
+              );
             });
+            // MapLibre opens the compact map credit once the data arrives; fold it to its "i" button, as a
+            // drag would. A tap opens it again.
+            m.once("idle", () => el.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
             setState("ready");
           });
           m.on("error", (e) => {
@@ -194,10 +278,29 @@ export default function CityMap({ coming }: { coming: string[] }) {
     const headSource = m.getSource("head") as GeoJSONSource | undefined;
     lineSource?.setData(empty);
     headSource?.setData({ type: "FeatureCollection", features: [] });
-    const pad = phone ? { top: 90, bottom: 60, left: 50, right: 50 } : { top: 140, bottom: 120, left: Math.min(560, window.innerWidth * 0.42), right: 220 };
+    const pad = phone
+      ? {
+          top: 190,
+          bottom: Math.round(window.innerHeight * 0.4),
+          left: 92, // room for a pin's label either side
+          right: 92,
+        }
+      : {
+          top: 140,
+          bottom: 120,
+          left: Math.min(560, window.innerWidth * 0.42),
+          right: 220,
+        };
 
     if (!cur.route) {
-      m.flyTo({ center: HOME, zoom: phone ? 15.2 : 15.8, pitch: 58, bearing: -20, duration: still ? 0 : 2200, padding: pad });
+      m.flyTo({
+        center: HOME,
+        zoom: phone ? 15.2 : 15.8,
+        pitch: 58,
+        bearing: -20,
+        duration: still ? 0 : 2200,
+        padding: pad,
+      });
       return;
     }
 
@@ -209,7 +312,13 @@ export default function CityMap({ coming }: { coming: string[] }) {
         [Math.min(...lons), Math.min(...lats)],
         [Math.max(...lons), Math.max(...lats)],
       ],
-      { padding: pad, pitch: 40, bearing: -12, duration: still ? 0 : 1800, maxZoom: 15 },
+      {
+        padding: pad,
+        pitch: 40,
+        bearing: -12,
+        duration: still ? 0 : 1800,
+        maxZoom: 15,
+      },
     );
 
     let frame = 0;
@@ -220,8 +329,15 @@ export default function CityMap({ coming }: { coming: string[] }) {
       if (t > 0) {
         const eased = 1 - Math.pow(1 - t, 3);
         const part = partOf(line, eased);
-        lineSource?.setData({ ...empty, geometry: { type: "LineString", coordinates: part } });
-        headSource?.setData({ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: part[part.length - 1] } });
+        lineSource?.setData({
+          ...empty,
+          geometry: { type: "LineString", coordinates: part },
+        });
+        headSource?.setData({
+          type: "Feature",
+          properties: {},
+          geometry: { type: "Point", coordinates: part[part.length - 1] },
+        });
       }
       if (t < 1) frame = requestAnimationFrame(draw);
     };
@@ -231,54 +347,58 @@ export default function CityMap({ coming }: { coming: string[] }) {
 
   return (
     <section className="mp" id="location" data-ground="light" aria-labelledby="mp-title">
-      <div className="mp-map" ref={box} role="region" aria-label={"Map of Swaminarayan City and its surroundings. Showing " + cur.name + "."}>
-        {state === "failed" && (
-          <p className="mp-fail">
-            The map could not load here.{" "}
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-              Open it in Google Maps
-            </a>
-            .
-          </p>
-        )}
-      </div>
-
-      <div className="mp-panel">
-        <h2 id="mp-title">
-          Minutes,
-          <br />
-          <em>not hours.</em>
-        </h2>
-        <ol className="mp-list">
-          {places.map((place, n) => (
-            <li key={place.name}>
-              <button type="button" aria-pressed={n === on} onClick={() => setOn(n)}>
-                <b>{place.minutes}</b>
-                <span>
-                  <strong>{place.name}</strong>
-                  <small>{place.note}</small>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="mp-now" aria-live="polite">
-          <p>
-            {cur.route ? (
-              <>
-                <b>{routes[cur.route].km.toFixed(1)} km</b> by road from the gate
-              </>
-            ) : (
-              <>
-                <b>On site</b>, inside the township
-              </>
-            )}
-          </p>
-          <a href={directions(cur)} target="_blank" rel="noopener noreferrer">
-            {cur.route ? "Directions" : "Open in Google Maps"} ↗
-          </a>
+      <div className="mp-stage">
+        <div className="mp-map" ref={box} role="region" aria-label={"Map of Swaminarayan City and its surroundings. Showing " + cur.name + "."}>
+          {state === "failed" && (
+            <p className="mp-fail">
+              The map could not load here.{" "}
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Open it in Google Maps
+              </a>
+              .
+            </p>
+          )}
         </div>
-        <p className="mp-fine">Travel times are indicative, by road. Routes from OpenStreetMap.</p>
+
+        <div className="mp-panel">
+          <h2 id="mp-title">
+            Minutes,
+            <br />
+            <em>not hours.</em>
+          </h2>
+          <div className="mp-sheet">
+            <ol className="mp-list">
+              {places.map((place, n) => (
+                <li key={place.name}>
+                  <button type="button" aria-pressed={n === on} onClick={() => setOn(n)}>
+                    <b>{place.minutes}</b>
+                    <span>
+                      <strong>{place.name}</strong>
+                      <small>{place.note}</small>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="mp-now" aria-live="polite">
+              <p>
+                {cur.route ? (
+                  <>
+                    <b>{routes[cur.route].km.toFixed(1)} km</b> by road from the gate
+                  </>
+                ) : (
+                  <>
+                    <b>On site</b>, inside the township
+                  </>
+                )}
+              </p>
+              <a href={directions(cur)} target="_blank" rel="noopener noreferrer">
+                {cur.route ? "Directions" : "Open in Google Maps"} ↗
+              </a>
+            </div>
+            <p className="mp-fine">Travel times are indicative, by road. Routes from OpenStreetMap.</p>
+          </div>
+        </div>
       </div>
 
       <div className="mp-coming">
