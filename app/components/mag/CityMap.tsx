@@ -293,13 +293,15 @@ export default function CityMap({ coming }: { coming: string[] }) {
         };
 
     if (!cur.route) {
+      // An offset, not `padding`: padding given to flyTo stays on the map and is added to every later
+      // fitBounds, so the next route would no longer fit and the map would stop moving.
       m.flyTo({
         center: HOME,
         zoom: phone ? 15.2 : 15.8,
         pitch: 58,
         bearing: -20,
         duration: still ? 0 : 2200,
-        padding: pad,
+        offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2],
       });
       return;
     }

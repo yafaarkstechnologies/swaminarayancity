@@ -4,42 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 import { shot, spaces, twin } from "../../lib/shoot";
+import { useScrolled } from "../../lib/useScrolled";
 import Photo from "./Photo";
 import { useGallery } from "./Gallery";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const mod = (a: number, n: number) => ((a % n) + n) % n;
-
-/** Calls back with how far (0 → 1) the visitor has scrolled through a tall section, once per frame. */
-function useScrolled<T extends HTMLElement>(onFrame: (p: number, el: T) => void) {
-  const ref = useRef<T>(null);
-  const cb = useRef(onFrame);
-  useEffect(() => {
-    cb.current = onFrame;
-  });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
-      const box = el.getBoundingClientRect();
-      cb.current(clamp(-box.top / Math.max(1, box.height - window.innerHeight), 0, 1), el);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    draw();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return ref;
-}
 
 /* ——— The lobby, revealed ——— */
 

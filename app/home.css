@@ -824,8 +824,27 @@ html[data-tone] .tn {
     grid-template-columns: 2.4em 1fr;
   }
 
+  /* Full screen, under the browser bars too, so no strip of page shows below the render when the address
+     bar slides away. The words keep clear of the bars by the difference between the two heights. */
+  .aer-stage {
+    --bars: 0px;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  @supports (height: 100lvh) {
+    .aer-stage {
+      --bars: calc(100lvh - 100svh);
+    }
+  }
+
   .aer-stage::after {
     background: linear-gradient(to top, rgba(18, 13, 8, 0.85), transparent 55%);
+  }
+
+  .aer-img {
+    will-change: transform;
+    backface-visibility: hidden;
   }
 
   .aer-shade {
@@ -844,7 +863,7 @@ html[data-tone] .tn {
   .aer-head,
   .aer-cards {
     top: auto;
-    bottom: 76px;
+    bottom: calc(76px + var(--bars));
     width: calc(100vw - 2 * var(--pad));
   }
 
@@ -865,6 +884,7 @@ html[data-tone] .tn {
   }
 
   .aer-rail {
+    bottom: calc(26px + var(--bars));
     gap: 8px;
   }
 

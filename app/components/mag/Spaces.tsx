@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { lead, spaces } from "../../lib/shoot";
 import { CLUB } from "../../lib/site";
+import { screenHeight, useScrolled } from "../../lib/useScrolled";
 import { useGallery } from "./Gallery";
 
 /**
@@ -13,55 +14,51 @@ import { useGallery } from "./Gallery";
  * motion the cards stack instead.
  */
 export default function Spaces() {
-  const root = useRef<HTMLDivElement>(null);
+  const travel = useRef(0);
   const open = useGallery();
 
+  // The section is one screen plus the row's overflow tall, so scrolling it through moves the row its full width.
+  const root = useScrolled<HTMLDivElement>((p, el) => {
+    if (!travel.current) return;
+    el.querySelector<HTMLElement>(".spc-track")!.style.transform = "translate3d(" + (-p * travel.current).toFixed(1) + "px,0,0)";
+    const bar = el.querySelector<HTMLElement>(".spc-bar i");
+    if (bar) bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  });
+
+  const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = root.current;
-    const track = el?.querySelector<HTMLElement>(".spc-track");
-    const bar = el?.querySelector<HTMLElement>(".spc-bar i");
+    const track = row.current;
+    const el = track?.closest<HTMLElement>(".spc");
     if (!el || !track) return;
     const moving = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    let frame = 0;
-    let travel = 0;
-
-    const draw = () => {
-      frame = 0;
-      if (!travel) return;
-      const p = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / travel));
-      track.style.transform = "translate3d(" + -p * travel + "px,0,0)";
-      if (bar) bar.style.transform = "scaleX(" + p + ")";
-    };
+    let height = "";
     const measure = () => {
       if (!moving.matches) {
-        el.style.height = "";
+        el.style.height = height = "";
         track.style.transform = "";
-        travel = 0;
+        travel.current = 0;
         return;
       }
-      travel = Math.max(0, track.scrollWidth - window.innerWidth);
-      el.style.height = window.innerHeight + travel + "px";
-      draw();
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
+      travel.current = Math.max(0, track.scrollWidth - window.innerWidth);
+      // Only when the size really changes: on a phone the address bar sliding away fires "resize" too,
+      // and resetting the height then would make the page jump under the finger.
+      const next = screenHeight() + travel.current + "px";
+      if (next !== height) el.style.height = height = next;
+      window.dispatchEvent(new Event("scroll"));
     };
     measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     moving.addEventListener("change", measure);
     return () => {
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       moving.removeEventListener("change", measure);
-      cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <div className="spc" id="spaces" data-ground="dark" ref={root}>
       <div className="spc-stage">
-        <div className="spc-track">
+        <div className="spc-track" ref={row}>
           <div className="spc-intro">
             <h2>
               Step

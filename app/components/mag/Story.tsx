@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { shot } from "../../lib/shoot";
+import { screenHeight, useScrolled } from "../../lib/useScrolled";
 import FilmButton from "./Film";
 
 /* The home page, told as one walk. Each section declares a ground (data-tone); <Ground> fades the whole
@@ -14,35 +15,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** How far (0 → 1) the visitor has scrolled through a tall section, on every frame. */
-function useProgress(onFrame: (p: number) => void) {
-  const ref = useRef<HTMLElement>(null);
-  const cb = useRef(onFrame);
-  useEffect(() => {
-    cb.current = onFrame;
-  });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
-      const box = el.getBoundingClientRect();
-      cb.current(clamp(-box.top / Math.max(1, box.height - window.innerHeight), 0, 1));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    draw();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return ref;
-}
+const useProgress = (onFrame: (p: number) => void) => useScrolled<HTMLElement>(onFrame);
 
 /** Fades the page's ground to the tone of whichever section is crossing the middle of the screen. */
 export function Ground() {
@@ -249,9 +222,11 @@ export function Aerial({ film }: { film?: boolean }) {
 
   const ref = useProgress((p) => {
     const el = img.current;
-    if (!el) return;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const stage = el?.parentElement;
+    if (!el || !stage) return;
+    // The stage fills the whole screen, under the phone's browser bars too, so frame the render to it.
+    const vw = stage.clientWidth;
+    const vh = Math.max(stage.clientHeight, screenHeight());
     const phone = vw < 820;
     const base = Math.max(vw / AW, vh / AH); // the render just covering the screen
     const zoom = Math.min(base * (phone ? 2.2 : 2.6), 1); // never past 1 render pixel per screen pixel
