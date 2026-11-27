@@ -205,3 +205,553 @@
     transform: none !important;
   }
 }
+
+/* ——— About us: a frame that opens, a story that lights up as it is read ——— */
+
+.abu-pin {
+  height: 260vh;
+}
+
+.abu-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding: 96px var(--pad) 40px;
+}
+
+.abu-frame {
+  position: relative;
+  grid-column: 1 / 7;
+  height: min(72svh, 48vw);
+  overflow: hidden;
+  border-radius: 14px;
+  clip-path: inset(calc((1 - var(--o, 1)) * 14%) round 14px);
+  will-change: clip-path;
+}
+
+.abu-pic {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.abu-pic img {
+  object-fit: cover;
+  transform: scale(calc(1.12 - var(--o, 1) * 0.12));
+}
+
+.abu-pic.is-0 img {
+  object-position: 62% 55%;
+}
+
+.abu-pic.is-1 {
+  opacity: clamp(0, calc((var(--q, 0) - 0.55) * 7), 1);
+}
+
+.abu-pic.is-1 img {
+  object-position: 50% 64%;
+}
+
+.abu-pic figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 11px;
+  border-radius: 99px;
+  background: rgba(18, 13, 8, 0.62);
+  color: #f4eee3;
+  font-size: 0.72rem;
+  font-weight: 500;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.abu-copy {
+  grid-column: 8 / 13;
+}
+
+.abu-copy h2 {
+  font-size: clamp(2.2rem, 3.6vw, 3.9rem);
+}
+
+.abu-read {
+  margin-top: 1.3em;
+  font-size: clamp(1.2rem, 1.7vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.34;
+}
+
+/* Each word lights from faint to full as the reading point passes it. */
+.abu-read span {
+  opacity: clamp(0.16, calc(0.16 + (var(--q, 1) * 1.1 - var(--i)) * 12), 1);
+}
+
+.abu-sign {
+  max-width: 30rem;
+  margin-top: 2em;
+  padding-top: 1.1em;
+  border-top: 1px solid rgba(244, 238, 227, 0.22);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  opacity: calc(0.3 + var(--q, 1) * 0.5);
+}
+
+.abu-sign span {
+  opacity: 0.7;
+}
+
+/* Phones: the photograph on top, the story beneath, the beliefs in one column. */
+@media (max-width: 820px) {
+  .abu-pin {
+    height: 230vh;
+  }
+
+  .abu-stage {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: 18px;
+    padding: 72px var(--pad) 20px;
+  }
+
+  .abu-frame,
+  .abu-copy {
+    grid-column: 1;
+  }
+
+  .abu-frame {
+    height: 28svh;
+    border-radius: 12px;
+  }
+
+  .abu-copy h2 {
+    font-size: clamp(1.9rem, 8.4vw, 2.5rem);
+  }
+
+  .abu-read {
+    margin-top: 0.8em;
+    font-size: 1.06rem;
+    line-height: 1.42;
+  }
+
+  .abu-sign {
+    margin-top: 1.2em;
+    padding-top: 0.9em;
+    font-size: 0.76rem;
+  }
+
+  .abu-why {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 820px) and (max-height: 700px) {
+  .abu-frame {
+    height: 21svh;
+  }
+
+  .abu-read {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abu-frame {
+    clip-path: inset(0 round 14px);
+  }
+
+  .abu-pic img {
+    transform: none;
+  }
+
+  .abu-read span {
+    opacity: 1;
+  }
+
+  .js .abu-why li {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ——— About us, 2: the amenities gather round "in your own backyard" ——— */
+
+.aby {
+  height: 240vh;
+}
+
+.aby-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Each photograph starts 2.3 times further from the centre than where it settles, and a little larger. */
+.aby-pic {
+  --k: calc(2.3 - 1.3 * var(--s, 1));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--w) * 1vw);
+  margin: 0;
+  opacity: clamp(0, calc(var(--s, 1) * 3), 1);
+  transform: translate(-50%, -50%) translate(calc(var(--x) * 1vw * var(--k)), calc(var(--y) * 1svh * var(--k)))
+    rotate(calc(var(--r) * (2 - var(--s, 1)))) scale(calc(1.3 - 0.3 * var(--s, 1)));
+  will-change: transform;
+}
+
+.aby-pic > span {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+.aby-pic.is-tall > span {
+  aspect-ratio: 3 / 4;
+}
+
+.aby-pic img {
+  object-fit: cover;
+}
+
+.aby-pic figcaption {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.66;
+}
+
+.aby-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 36rem;
+  padding: 0 var(--pad);
+  text-align: center;
+  opacity: clamp(0, calc((var(--s, 1) - 0.35) * 2.5), 1);
+  transform: translateY(calc((1 - var(--s, 1)) * 40px));
+}
+
+.aby-copy h2 {
+  font-size: clamp(2.2rem, 4.2vw, 4.6rem);
+}
+
+.aby-copy p {
+  max-width: 27rem;
+  margin: 1.2em auto 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.76;
+}
+
+/* ——— About us, 3: what the group gets right, in words that slide past each other ——— */
+
+.abc {
+  padding: clamp(80px, 10vw, 160px) 0 clamp(20px, 3vw, 40px);
+  overflow: hidden;
+}
+
+.abc-lines {
+  display: grid;
+  gap: 0.08em;
+  font-family: var(--f-small);
+  font-size: clamp(3.2rem, 9vw, 10rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  white-space: nowrap;
+}
+
+.abc-line {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.abc-line.is-0 {
+  transform: translateX(calc(var(--t, 0.5) * -45%));
+}
+
+.abc-line.is-1 {
+  color: var(--saffron);
+  transform: translateX(calc(-45% + var(--t, 0.5) * 45%));
+}
+
+/* The dots between the words are the logo's sun: saffron on the ivory line, red on the saffron one. */
+.abc-line i {
+  flex: none;
+  width: 0.16em;
+  height: 0.16em;
+  border-radius: 50%;
+  background: var(--saffron);
+}
+
+.abc-line.is-1 i {
+  background: var(--sun);
+}
+
+.abc-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  padding: clamp(64px, 8vw, 130px) var(--pad) 0;
+}
+
+.abc-body h2 {
+  grid-column: 1 / 7;
+  font-size: clamp(2.2rem, 3.6vw, 3.9rem);
+}
+
+.abc-body p {
+  grid-column: 8 / 13;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  opacity: 0.78;
+}
+
+.abu-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--gap) * 2);
+  padding: clamp(56px, 7vw, 110px) var(--pad) 0;
+  list-style: none;
+}
+
+.abu-why li {
+  padding-top: 1.3em;
+  border-top: 1px solid rgba(244, 238, 227, 0.22);
+}
+
+.abu-why h3 {
+  font-size: clamp(1.35rem, 1.9vw, 1.9rem);
+}
+
+.abu-why p {
+  max-width: 26rem;
+  margin-top: 0.8em;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.72;
+}
+
+.js .abu-why li,
+.js .abz-proof dl > div {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+}
+
+.js .abu-why li.in,
+.js .abz-proof dl > div.in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .abu-why li:nth-child(2),
+.js .abz-proof dl > div:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.js .abu-why li:nth-child(3),
+.js .abz-proof dl > div:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+/* ——— About us, 4: the group's own line, rising out of the dark, and the record behind it ——— */
+
+.abz {
+  padding: clamp(120px, 15vw, 240px) var(--pad) clamp(110px, 13vw, 200px);
+}
+
+.abz-line {
+  font-family: var(--f-small);
+  font-size: clamp(2.6rem, 7vw, 7.6rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.abz-line > span {
+  display: block;
+  padding-bottom: 0.06em;
+  overflow: hidden;
+}
+
+.abz-line > span:nth-child(2) {
+  padding-left: 12vw;
+}
+
+.abz-line > span > * {
+  display: inline-block;
+}
+
+.js .abz-line > span > * {
+  transform: translateY(108%);
+  transition: transform 1.3s var(--ease);
+}
+
+.js .abz-line.in > span > * {
+  transform: none;
+}
+
+.js .abz-line > span:nth-child(2) > * {
+  transition-delay: 0.12s;
+}
+
+.js .abz-line > span:nth-child(3) > * {
+  transition-delay: 0.24s;
+}
+
+.abz-proof {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  margin-top: clamp(72px, 9vw, 140px);
+}
+
+.abz-proof dl {
+  display: grid;
+  grid-column: 1 / 10;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: calc(var(--gap) * 2);
+}
+
+/* The fact first, its label beneath it. */
+.abz-proof dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.7em;
+  padding-top: 1.2em;
+  border-top: 1px solid rgba(244, 238, 227, 0.22);
+}
+
+.abz-proof dd {
+  display: grid;
+  gap: 0.35em;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.abz-proof dd span {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.abz-proof dt {
+  font-size: 0.78rem;
+  opacity: 0.56;
+}
+
+.abz-proof .pill {
+  grid-column: 10 / 13;
+  justify-self: end;
+}
+
+@media (max-width: 820px) {
+  .aby {
+    height: 220vh;
+  }
+
+  .aby-pic {
+    width: calc(var(--w) * 2vw);
+    transform: translate(-50%, -50%) translate(calc(var(--px) * 1vw * var(--k)), calc(var(--py) * 1svh * var(--k)))
+      rotate(calc(var(--r) * (2 - var(--s, 1)))) scale(calc(1.3 - 0.3 * var(--s, 1)));
+  }
+
+  .aby-pic figcaption {
+    margin-top: 5px;
+    font-size: 0.64rem;
+  }
+
+  .aby-copy h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .aby-copy p {
+    font-size: 0.9rem;
+  }
+
+  .abc-lines {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+  }
+
+  .abc-body {
+    display: block;
+  }
+
+  .abc-body p {
+    margin-top: 20px;
+  }
+
+  .abu-why {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .abz-line {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  .abz-line > span:nth-child(2) {
+    padding-left: 0;
+  }
+
+  .abz-proof {
+    display: block;
+  }
+
+  .abz-proof dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .abz-proof .pill {
+    display: inline-flex;
+    margin-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aby-pic {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--x) * 1vw), calc(var(--y) * 1svh)) rotate(var(--r));
+  }
+
+  .aby-copy {
+    opacity: 1;
+    transform: none;
+  }
+
+  .abc-line.is-0,
+  .abc-line.is-1 {
+    transform: none;
+  }
+
+  .js .abz-line > span > *,
+  .js .abz-proof dl > div {
+    opacity: 1;
+    transform: none;
+  }
+}

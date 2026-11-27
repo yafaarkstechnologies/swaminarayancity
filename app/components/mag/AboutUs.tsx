@@ -1,0 +1,310 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { type CSSProperties, Fragment, useEffect, useRef } from "react";
+import { awards } from "../../lib/site";
+import { shot } from "../../lib/shoot";
+import { clamp, part, useScrolled } from "../../lib/useScrolled";
+
+/* ——— Content, from the group's company profile and the Swaminarayan City brochure ——— */
+
+/* Words wrapped in *asterisks* are the emphasised phrase. */
+const story =
+  "Swaminarayan Group began in 2006 with one idea: spacious homes, with amenities everyone can freely enjoy, *whatever their budget.* Twenty years on, more than 3,600 families in Kalyan–Dombivli live in homes we have built. We still build the life first, *then open the doors.*";
+
+/** The story as words, each knowing whether it sits in an emphasised phrase. */
+const words = (() => {
+  let em = false;
+  return story.split(" ").map((raw) => {
+    if (raw.startsWith("*")) em = true;
+    const word = { text: raw.replace(/\*/g, ""), em };
+    if (raw.endsWith("*")) em = false;
+    return word;
+  });
+})();
+
+const frames = [
+  { id: "181129", cap: "The clubhouse, built before the towers" },
+  { id: "175632", cap: "And still building, October 2026" },
+];
+
+/**
+ * The amenities that gather round the line "in your own backyard". x and y place each photograph's centre
+ * in percent of the screen on a desktop; px and py on a phone. w is its width in vw (phones double it).
+ */
+const yard = [
+  { id: "162750", name: "The cinema", x: 13, y: 24, px: 22, py: 12, w: 15, r: -6 },
+  { id: "171046", name: "The gym", x: 33, y: 13, px: 64, py: 10, w: 12, r: 4 },
+  { id: "160738", name: "Hidden Oak", x: 68, y: 14, px: 84, py: 22, w: 14, r: -3 },
+  { id: "175605", name: "The river", x: 88, y: 30, px: 56, py: 77, w: 9, r: 6, tall: true },
+  { id: "173952", name: "The lawn at sunset", x: 85, y: 76, px: 80, py: 87, w: 15, r: -4 },
+  { id: "164727", name: "The children’s room", x: 63, y: 88, px: 36, py: 90, w: 12, r: 5 },
+  { id: "163941", name: "The library", x: 34, y: 86, px: 15, py: 78, w: 13, r: -5 },
+  { id: "161735", name: "The banquet hall", x: 12, y: 70, px: 40, py: 23, w: 12, r: 3 },
+];
+
+const craft = [
+  ["Quality", "Vaastu", "Ventilation", "Natural light"],
+  ["No wasted floor", "Tailored budgets", "Bespoke amenities"],
+];
+
+const beliefs = [
+  {
+    title: "Opulent, and within reach",
+    copy: "Budget should never mean a compromise on quality. Our homes feel luxurious and are priced so more families can say yes.",
+  },
+  {
+    title: "Houses that feel like homes",
+    copy: "Vibrant communities where neighbours meet, children play and the finer things in life sit downstairs, not across the city.",
+  },
+  {
+    title: "Built to last",
+    copy: "Careful detailing, premium materials and sustainable practices, so every project stands the test of time.",
+  },
+];
+
+/* ——— Motion helpers ——— */
+
+/**
+ * How far (0 → 1) an element has travelled across the screen, from its top entering at the bottom to its
+ * bottom leaving at the top, on every frame. For sections that scroll by rather than pin.
+ */
+function useCrossing<T extends HTMLElement>(onFrame: (t: number, el: T) => void) {
+  const ref = useRef<T>(null);
+  const cb = useRef(onFrame);
+  useEffect(() => {
+    cb.current = onFrame;
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let frame = 0;
+    const draw = () => {
+      frame = 0;
+      const box = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (box.bottom < -vh || box.top > vh * 2) return;
+      cb.current(clamp((vh - box.top) / (vh + box.height), 0, 1), el);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    draw();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return ref;
+}
+
+/* ——— Chapters ——— */
+
+/** A framed photograph opens out while the group's story lights up word by word as it is read. */
+function Story() {
+  const ref = useScrolled<HTMLDivElement>((p, el) => {
+    el.style.setProperty("--o", part(p, 0, 0.3).toFixed(4));
+    el.style.setProperty("--q", part(p, 0.12, 0.7).toFixed(4));
+  });
+
+  return (
+    <div className="abu-pin" ref={ref}>
+      <div className="abu-stage">
+        <div className="abu-frame">
+          {frames.map((f, n) => {
+            const s = shot(f.id);
+            return (
+              <figure key={f.id} className={"abu-pic is-" + n} style={{ backgroundColor: s.c }}>
+                <Image src={s.src} alt={s.alt} fill sizes="(max-width: 820px) 92vw, 44vw" quality={82} />
+                <figcaption>{f.cap}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+
+        <div className="abu-copy">
+          <h2 id="abu-title">
+            Not just a developer.
+            <br />
+            <em>Architects of lifestyles.</em>
+          </h2>
+          <p className="abu-read">
+            {words.map((w, i) => {
+              const span = <span style={{ "--i": (i / words.length).toFixed(4) } as CSSProperties}>{w.text}</span>;
+              return (
+                <Fragment key={i}>
+                  {w.em ? <em>{span}</em> : span}{" "}
+                </Fragment>
+              );
+            })}
+          </p>
+          <p className="abu-sign">
+            Founded by Mr. Sachin Patel, Chief Managing Director, <span>to transform lives and the Kalyan–Dombivli region.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The finer things in life, in your own backyard: photographs of the clubhouse's rooms fly in from beyond
+ * the edges of the screen and settle, slightly askew, in a ring around the line.
+ */
+function Backyard() {
+  const ref = useScrolled<HTMLDivElement>((p, el) => {
+    el.style.setProperty("--s", part(p, 0.02, 0.62).toFixed(4));
+  });
+
+  return (
+    <div className="aby" ref={ref}>
+      <div className="aby-stage">
+        {yard.map((item) => {
+          const s = shot(item.id);
+          return (
+            <figure
+              key={item.id}
+              className={"aby-pic" + (item.tall ? " is-tall" : "")}
+              style={
+                {
+                  "--x": item.x - 50,
+                  "--y": item.y - 50,
+                  "--px": item.px - 50,
+                  "--py": item.py - 50,
+                  "--w": item.w,
+                  "--r": item.r + "deg",
+                } as CSSProperties
+              }
+            >
+              <span style={{ backgroundColor: s.c }}>
+                <Image src={s.src} alt={s.alt} fill sizes="(max-width: 820px) 30vw, 16vw" quality={75} />
+              </span>
+              <figcaption>{item.name}</figcaption>
+            </figure>
+          );
+        })}
+
+        <div className="aby-copy">
+          <h2>
+            The finer things in life,
+            <br />
+            <em>in your own backyard.</em>
+          </h2>
+          <p>
+            A cinema, a gym, a restaurant, a library and a riverfront, a short walk from every front door. Every resident enjoys them freely,
+            because a community grows where people meet.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** What the group gets right, as two lines of large words that slide past each other as the page scrolls. */
+function Craft() {
+  const ref = useCrossing<HTMLDivElement>((t, el) => el.style.setProperty("--t", t.toFixed(4)));
+
+  return (
+    <div className="abc" ref={ref}>
+      <div className="abc-lines" aria-hidden="true">
+        {craft.map((line, n) => (
+          <p key={n} className={"abc-line is-" + n}>
+            {[0, 1].map((copy) => (
+              <Fragment key={copy}>
+                {line.map((word) => (
+                  <Fragment key={word}>
+                    <span>{word}</span>
+                    <i />
+                  </Fragment>
+                ))}
+              </Fragment>
+            ))}
+          </p>
+        ))}
+      </div>
+
+      <div className="abc-body">
+        <h2>
+          Avant-garde spaces,
+          <br />
+          <em>practical at heart.</em>
+        </h2>
+        <p>
+          In a crowded market, we have become a name families trust by getting the practical things right: quality, vaastu, ventilation and
+          floor plans that waste nothing, all within budgets made for real families. Then we add the leisure that makes everyday life feel grand.
+        </p>
+      </div>
+
+      <ul className="abu-why">
+        {beliefs.map((b) => (
+          <li key={b.title} data-rv>
+            <h3>{b.title}</h3>
+            <p>{b.copy}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The group's own line, set large, with the recognition behind it; then the clubhouse doors. */
+function Close({ href }: { href: string }) {
+  return (
+    <div className="abz">
+      <p className="abz-line" data-rv>
+        <span>
+          <span>Transform your life</span>
+        </span>
+        <span>
+          <span>with Swaminarayan Group,</span>
+        </span>
+        <span>
+          <em>where dreams come alive.</em>
+        </span>
+      </p>
+
+      <div className="abz-proof">
+        <dl>
+          <div data-rv>
+            <dt>Delivered</dt>
+            <dd>Skylon and Sky Avenue</dd>
+          </div>
+          <div data-rv>
+            <dt>Rising</dt>
+            <dd>Swaminarayan City, 100+ acres</dd>
+          </div>
+          <div data-rv>
+            <dt>Recognised</dt>
+            <dd>
+              {awards.map((a) => (
+                <span key={a}>{a}</span>
+              ))}
+            </dd>
+          </div>
+        </dl>
+        <Link className="pill" href={href}>
+          About the group
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * About the group, on the night ground that carries on into the clubhouse doors, in four movements: the
+ * story read by scrolling, the amenities gathering round, what the group gets right, and its own line.
+ */
+export function AboutUs({ href }: { href: string }) {
+  return (
+    <section className="abu tn" data-tone="night" data-ground="dark" aria-labelledby="abu-title">
+      <Story />
+      <Backyard />
+      <Craft />
+      <Close href={href} />
+    </section>
+  );
+}

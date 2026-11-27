@@ -157,13 +157,6 @@ export function Footer() {
           </a>
           .
         </p>
-        <p>
-          Every photograph on this site was taken at Swaminarayan City on 28 October 2026 and shows the township as it stood on that date.
-          A few photographs, including the night views, have been digitally enhanced. Images marked “Artist’s impression” and the 2023
-          film are illustrations, not photographs.
-          Plans, specifications, amenities and prices are subject to change and to the terms of the agreement for sale. *Terms and
-          conditions apply.
-        </p>
         <p>© {new Date().getFullYear()} Swaminarayan Group. Homes and communities across Kalyan–Dombivli since 2006.</p>
       </div>
     </footer>

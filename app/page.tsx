@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AboutUs } from "./components/mag/AboutUs";
 import { Duo, Wall } from "./components/mag/Immersive";
 import { Doors, Opening } from "./components/mag/Scenes";
 import { Evening } from "./components/mag/Evening";
@@ -9,7 +9,7 @@ import "./pages-group.css";
 
 /**
  * The Swaminarayan Group home page, told as one walk: the group, the group's S, through which the clubhouse shows and
- * whose dot opens as you scroll, a sentence about what it builds, the clubhouse doors swinging open, a wall of the rooms to wander, the group in
+ * whose dot opens as you scroll, a sentence about what it builds, who we are (the story lighting up as it is read), the clubhouse doors swinging open, a wall of the rooms to wander, the group in
  * numbers, the two projects, and an evening: dinner at Hidden Oak passing the bedrooms upstairs. Each section names its ground and the page fades between them.
  */
 
@@ -45,15 +45,9 @@ export default function HomePage() {
         />
       </div>
 
-      <Intro>
-        <p>
-          For twenty years we have built in Kalyan–Dombivli, and more than 3,600 families now live in our homes. We don’t ask anyone to imagine the
-          life. We build it first, then open the doors.
-        </p>
-        <Link className="pill is-solid" href="/about">
-          About the group
-        </Link>
-      </Intro>
+      <Intro />
+
+      <AboutUs href="/about" />
 
       <Doors door="181944d" doorTall="181944dt" inside="182526" href={CLUB} />
 

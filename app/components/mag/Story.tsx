@@ -49,14 +49,14 @@ function Chip({ id }: { id: string }) {
 }
 
 /** The group's introduction: one sentence, with the places it talks about set into it. */
-export function Intro({ children }: { children: ReactNode }) {
+export function Intro({ children }: { children?: ReactNode }) {
   return (
     <section className="itr tn" data-tone="ivory" data-ground="light" aria-label="About Swaminarayan Group">
       <p className="itr-say" data-rv>
         We build homes <Chip id="182100" /> you arrive at with pride, rooms <Chip id="182526" /> that welcome you like a hotel, evenings{" "}
         <Chip id="162750" /> spent downstairs, and a river <Chip id="175613" /> that is always in view.
       </p>
-      <div className="itr-foot">{children}</div>
+      {children && <div className="itr-foot">{children}</div>}
     </section>
   );
 }
