@@ -27,7 +27,7 @@ export default function FilmButton({ className = "pill" }: { className?: string 
           Close
         </button>
         <video ref={film} controls playsInline preload="none" poster="/film/aerial.webp" src="/film/film-2023.mp4" />
-        <p>Launch film, March 2023. The plans, amenities and travel times it shows are indicative and may have changed.</p>
+        <p>Launch film, March 2023. The plans, amenities and travel times shown are only a guide and may have changed since.</p>
       </dialog>
     </>
   );

@@ -163,16 +163,16 @@ export function Blind({ day, night }: { day: string; night: string }) {
       <div className="bld-stage">
         <div className="bld-copy">
           <h2 id="bld-title" data-on={!late ? "" : undefined}>
-            Every home begins
+            Big windows,
             <br />
-            <em>with a view.</em>
+            <em>open views.</em>
           </h2>
           <p className="bld-turn" data-on={late ? "" : undefined} aria-hidden={!late}>
-            By nightfall,
+            At night,
             <br />
-            <em>the city is yours.</em>
+            <em>the city lights up.</em>
           </p>
-          <p className="bld-line">A living room in the towers at Swaminarayan City, photographed before its glass went in. Scroll, or pull the blind yourself.</p>
+          <p className="bld-line">A real photo from a living room in the towers at Swaminarayan City, taken while it was being built. Scroll down, or drag the handle to see it at night.</p>
         </div>
         <div className="bld-frame" ref={frame}>
           <div className="bld-img" style={{ backgroundColor: d.c }}>
@@ -181,11 +181,11 @@ export function Blind({ day, night }: { day: string; night: string }) {
           <div className="bld-img is-night" style={{ backgroundColor: n.c }}>
             <Image src={n.src} alt={n.alt} fill sizes="(max-width: 820px) 100vw, 62vw" quality={85} />
           </div>
-          <button type="button" className="bld-handle" aria-label="Pull the blind of night up or down">
+          <button type="button" className="bld-handle" aria-label="Drag to switch between evening and night">
             <i />
-            <span>{late ? "Night" : "Dusk"}</span>
+            <span>{late ? "Night" : "Evening"}</span>
           </button>
-          <em className="bld-note">Photograph, enhanced</em>
+          <em className="bld-note">Photo, edited</em>
         </div>
       </div>
     </section>
@@ -232,10 +232,10 @@ export function Doors({ door, doorTall, inside, href }: { door: string; doorTall
             <br />
             <em>the clubhouse.</em>
           </h2>
-          <p>Inlaid marble underfoot, a gold-leaf dome and a crystal chandelier overhead. Every visit begins here, and it is finished and open today.</p>
+          <p>Marble floors, a golden dome and a big crystal chandelier. The clubhouse is ready and open today.</p>
           <div className="drs-cta">
             <Link className="pill is-solid" href={href}>
-              Tour the clubhouse
+              See the clubhouse
             </Link>
             <button type="button" className="pill" onClick={() => open("lobby")}>
               See the lobby
@@ -283,9 +283,9 @@ export function CityHero({ line, facts, cta, more }: { line: string; facts: stri
               <img src="/brand/sc-logo.webp" alt="Swaminarayan City, Dombivli (W)" width={840} height={306} />
             </h1>
             <p className="cy-big">
-              A city of its own,
+              A complete township,
               <br />
-              <em>beside the river.</em>
+              <em>next to the river.</em>
             </p>
             <p className="cy-line">{line}</p>
             <dl className="cy-facts">
@@ -316,13 +316,13 @@ export function CityHero({ line, facts, cta, more }: { line: string; facts: stri
 /* ——— Swaminarayan City: outside your door ——— */
 
 const outside = [
-  { src: "/renders/entrance-towers.webp", name: "The gates", line: "The towers rising behind the township’s entrance." },
-  { src: "/renders/street-retail.webp", name: "The high street", line: "Shops and cafés along the foot of the towers." },
-  { src: "/renders/podium-garden.webp", name: "The podium garden", line: "Stepping stones across a lawn, above the street." },
-  { src: "/renders/pergola.webp", name: "The pergola", line: "A domed pavilion standing in a lily pond." },
-  { src: "/renders/kids-garden.webp", name: "The play garden", line: "Slides, swings and shaded paths for the children." },
-  { src: "/renders/sports-court.webp", name: "The courts", line: "A full sports court, ringed with palms." },
-  { src: "/renders/pool-court-night.webp", name: "The pool, after dark", line: "Water and lawns between the towers, lit for the evening." },
+  { src: "/renders/entrance-towers.webp", name: "The main gate", line: "The township entrance, with the towers behind it." },
+  { src: "/renders/street-retail.webp", name: "The shops", line: "Shops and cafés on the ground floor of the towers." },
+  { src: "/renders/podium-garden.webp", name: "The podium garden", line: "A lawn with a stone path, above the road." },
+  { src: "/renders/pergola.webp", name: "The garden sit-out", line: "A sitting area with a dome, in the middle of a lily pond." },
+  { src: "/renders/kids-garden.webp", name: "The kids’ play area", line: "Slides, swings and shaded paths for children." },
+  { src: "/renders/sports-court.webp", name: "The sports court", line: "A full-size sports court with palm trees around it." },
+  { src: "/renders/pool-court-night.webp", name: "The pool at night", line: "A pool and lawns between the towers, lit up in the evening." },
 ];
 
 /**
@@ -359,7 +359,7 @@ export function Outside() {
             <br />
             <em>your door.</em>
           </h2>
-          <p>Beyond the clubhouse, the township is laid out as streets, gardens and courts. Here is the walk from the gates.</p>
+          <p>Outside the clubhouse, the township has roads, shops, gardens and play areas. Here is what you will see, starting from the main gate.</p>
           <ol className="out-list">
             {outside.map((item, i) => (
               <li key={item.name} data-on={i === on ? "" : undefined}>
@@ -490,7 +490,7 @@ export function HomeChoice({ homes, href }: { homes: { bhk: string; name: string
               All homes and prices
             </Link>
           </div>
-          <p className="fine">Artist’s impressions; interiors shown are indicative. *All-inclusive offers available. Terms and conditions apply.</p>
+          <p className="fine">Artist’s impressions. Furniture and interiors are only for reference. *All-inclusive offers available. Terms and conditions apply.</p>
         </div>
       </div>
     </section>

@@ -15,10 +15,10 @@ const dinner: Pic[] = ["160057", "160738", "160930", "161059", "173952"].map((id
 
 // The bedrooms, as drawn for the homes.
 const bed: Pic[] = [
-  { img: "30", name: "The main bedroom", alt: "Artist's impression of a bedroom with a panelled wall, a round mirror and pendant lamps" },
-  { img: "28", name: "Panelled and quiet", alt: "Artist's impression of a bedroom with a diamond-panelled headboard wall and full-height curtains" },
+  { img: "30", name: "The master bedroom", alt: "Artist's impression of a bedroom with a panelled wall, a round mirror and pendant lamps" },
+  { img: "28", name: "A calm, quiet bedroom", alt: "Artist's impression of a bedroom with a diamond-panelled headboard wall and full-height curtains" },
   { img: "31", name: "The second bedroom", alt: "Artist's impression of a bedroom with a wardrobe wall and long curtains" },
-  { img: "29", name: "Room to unwind", alt: "Artist's impression of a bedroom with a patterned feature wall and a television" },
+  { img: "29", name: "A bedroom with a TV wall", alt: "Artist's impression of a bedroom with a patterned feature wall and a television" },
 ].map((r) => ({ src: "/renders/" + r.img + ".webp", w: 1280, h: 720, c: "#3a3128", alt: r.alt, name: r.name }));
 
 /**
@@ -52,19 +52,19 @@ export function Evening({ club, homes }: { club: string; homes: string }) {
   return (
     <section className="eve" data-tone="night" data-ground="dark" ref={ref} aria-labelledby="eve-title">
       <div className="eve-stage">
-        {strip(dinner, "Hidden Oak, photographed in the clubhouse", 0)}
+        {strip(dinner, "Hidden Oak restaurant, real photos", 0)}
 
         <div className="eve-copy">
           <h2 id="eve-title">
-            Dinner downstairs.
+            Eat out,
             <br />
-            <em>Bed upstairs.</em>
+            <em>then walk home.</em>
           </h2>
-          <p>Dinner at Hidden Oak, the restaurant inside the clubhouse. Then home to bed, without leaving the township.</p>
+          <p>Have dinner at Hidden Oak, the restaurant inside the clubhouse. Then walk back home. No need to leave the township.</p>
           <ul className="eve-key">
             <li>
               <i className="is-dinner" aria-hidden="true" />
-              Hidden Oak, photographed in the clubhouse
+              Hidden Oak restaurant, real photos
             </li>
             <li>
               <i className="is-bed" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function Evening({ club, homes }: { club: string; homes: string }) {
           </ul>
           <div className="eve-go">
             <Link className="pill" href={club}>
-              Tour the clubhouse
+              See the clubhouse
             </Link>
             <Link className="pill is-solid" href={homes}>
               See the homes

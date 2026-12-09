@@ -5,7 +5,7 @@ import "../pages-east.css";
 
 export const metadata: Metadata = {
   title: "Dombivli East",
-  description: "A new address from Swaminarayan Group in Dombivli East. Register your interest for plans, prices and a site visit.",
+  description: "A new project by Swaminarayan Group in Dombivli East, coming soon. Register now to get plans, prices and a site visit first.",
 };
 
 /**
@@ -26,7 +26,7 @@ export default function EastPage() {
             <em>to know.</em>
           </>
         }
-        copy="Leave your details and a relationship manager will call you with plans, prices and availability for Dombivli East."
+        copy="Leave your details and our team will call you with the plans, prices and available homes in Dombivli East."
         project="Dombivli East"
       />
       <Footer />

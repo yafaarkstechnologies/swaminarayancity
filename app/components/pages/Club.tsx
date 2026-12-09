@@ -15,8 +15,8 @@ const approach = [
   { wide: "181107", tall: "180141", say: "From the towers" },
   { wide: "182100", tall: "182156", say: "Past the lion fountain" },
   { wide: "181948", tall: "182157", say: "To the front doors" },
-  { wide: "182645", tall: "182327", say: "Into the rotunda" },
-  { wide: "183122", tall: "183122", say: "And look up" },
+  { wide: "182645", tall: "182327", say: "Into the lobby" },
+  { wide: "183122", tall: "183122", say: "Look up at the chandelier" },
 ];
 
 /**
@@ -57,7 +57,7 @@ export function Approach() {
         <h1 id="page-title" className="apr-title">
           The <em>clubhouse</em>
         </h1>
-        <p className="apr-lede">Twelve rooms, finished and open. Most projects show you a drawing of a clubhouse. Ours has a cinema you can sit in today.</p>
+        <p className="apr-lede">Twelve rooms, all ready and open. This is not a drawing. You can walk in and see it today.</p>
         <ol className="apr-say" aria-hidden="true">
           {approach.map((frame, i) => (
             <li key={frame.say}>
@@ -73,9 +73,9 @@ export function Approach() {
             <br />
             <em>All of them open.</em>
           </h2>
-          <p>Every photograph on this page was taken on site on 28 October 2026. Walk through them, then come and walk through the real thing.</p>
+          <p>All photos on this page are real. They were taken at the clubhouse on 28 October 2026. Look through them, then come and see it in person.</p>
           <a className="pill" href="#day">
-            Spend a day here
+            See a day at the clubhouse
           </a>
         </div>
       </div>
@@ -86,15 +86,15 @@ export function Approach() {
 /* ——— A day at the clubhouse ——— */
 
 const day = [
-  { at: 9 * 60 + 30, space: "library", photo: "163941", line: "Log in a lift ride from home. Shared desks, glass-fronted bookcases and nobody asking for the remote." },
-  { at: 11 * 60, space: "dance", photo: "162128", line: "Morning class in a long, curved studio with a mirror at one end and a wall of arches down the side." },
-  { at: 16 * 60, space: "kids", photo: "164739", line: "School is out. A ball pool, slides and a climbing frame, air conditioned and downstairs." },
-  { at: 17 * 60 + 45, space: "fitness", photo: "171041", line: "Cardio in the evening sun, then the strength floor. The gym is closer than the parking." },
-  { at: 19 * 60, space: "games", photo: "164935", line: "Three billiards tables, then table tennis, foosball and chess. Evenings sort themselves out." },
-  { at: 19 * 60 + 45, space: "music", photo: "163904", line: "A real stage with a kit, keys and guitars, in a room built to hold the sound." },
-  { at: 20 * 60 + 30, space: "spa", photo: "171811", line: "Jacuzzi rooms, a timber sauna and a quiet corridor that ends at a stone Buddha." },
-  { at: 21 * 60 + 15, space: "cinema", photo: "162622", line: "Lights down. Tiered leather recliners, and nobody talking in the row behind." },
-  { at: 22 * 60 + 15, space: "oak", photo: "160738", line: "A late table at Hidden Oak, in a curved booth under wicker lamps. Home is a lift ride away." },
+  { at: 9 * 60 + 30, space: "library", photo: "163941", line: "Work or study close to home. Quiet desks and shelves full of books." },
+  { at: 11 * 60, space: "dance", photo: "162128", line: "A morning dance class in a big studio with a mirror wall." },
+  { at: 16 * 60, space: "kids", photo: "164739", line: "After school, children play in the ball pool, on the slides and on the climbing frame. The room is air conditioned." },
+  { at: 17 * 60 + 45, space: "fitness", photo: "171041", line: "An evening workout on the treadmills, weights and machines. The gym is close to home." },
+  { at: 19 * 60, space: "games", photo: "164935", line: "Billiards, table tennis, foosball or chess with family and friends." },
+  { at: 19 * 60 + 45, space: "music", photo: "163904", line: "A real stage with drums, a keyboard and guitars, in a room with sound panels on the walls." },
+  { at: 20 * 60 + 30, space: "spa", photo: "171811", line: "Relax in the jacuzzi or the sauna at the end of the day." },
+  { at: 21 * 60 + 15, space: "cinema", photo: "162622", line: "Watch a movie in your own cinema, on big leather recliner seats." },
+  { at: 22 * 60 + 15, space: "oak", photo: "160738", line: "Dinner at Hidden Oak, the restaurant inside the clubhouse. Home is just minutes away." },
 ];
 
 function clock(minutes: number) {
@@ -189,7 +189,7 @@ export function Day() {
                   </h3>
                   <p>{stop.line}</p>
                   <button type="button" className="day-more" tabIndex={k === on ? 0 : -1} onClick={() => open(space.id)}>
-                    See all {space.ids.length} photographs
+                    See all {space.ids.length} photos
                   </button>
                 </li>
               );
@@ -230,20 +230,20 @@ export function Banquet() {
         </div>
         <div className="bqt-dark" aria-hidden="true" />
         <p className="bqt-hush" aria-hidden="true">
-          Lights, please.
+          Lights on.
         </p>
         <div className="bqt-copy">
           <h2 id="bqt-title">
-            For the days your family
+            For weddings, birthdays
             <br />
-            <em>will talk about for years.</em>
+            <em>and family functions.</em>
           </h2>
           <p>{rooms.banquet.pitch}</p>
           <Link className="pill" href="/contact">
             Ask about the banquet hall
           </Link>
         </div>
-        <em className="bqt-note">Photograph, enhanced</em>
+        <em className="bqt-note">Photo, edited</em>
       </div>
     </section>
   );
@@ -279,9 +279,9 @@ export function Directory() {
         <h2 id="dir-title">
           Every room,
           <br />
-          <em>every photograph.</em>
+          <em>in real photos.</em>
         </h2>
-        <p>{list.reduce((sum, s) => sum + s.ids.length, 0)} photographs of twelve rooms, taken on site in a single afternoon and evening. Choose a room to see all of it.</p>
+        <p>{list.reduce((sum, s) => sum + s.ids.length, 0)} photos of twelve rooms, all taken at the clubhouse on one day. Tap a room to see its photos.</p>
       </div>
       <ol className="dir-list">
         {list.map((space, n) => {

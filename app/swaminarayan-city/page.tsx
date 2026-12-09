@@ -12,18 +12,18 @@ import { cityFigures, CLUB, coming, HOMES, homeTypes, insideTownship } from "../
 export const metadata: Metadata = {
   title: "Swaminarayan City, Dombivli West",
   description:
-    "Swaminarayan City: a 100+ acre township beside the river in Dombivli West with its own railway station, school, temple, high street and a clubhouse that is built and open. 1, 2 & 3 BHK from ₹44.99 Lacs*.",
+    "Swaminarayan City: a 100+ acre township next to the river in Dombivli West, with its own railway station, school, temple, shops and a ready clubhouse. 1, 2 & 3 BHK from ₹44.99 Lacs*.",
 };
 
 export default function CityPage() {
   return (
     <main id="main">
       <CityHero
-        line="A township of more than 100 acres beside the river, with its own railway station, temple, school and a clubhouse that is already open."
+        line="A 100+ acre township next to the river in Dombivli West, with its own railway station, temple, school and a ready clubhouse."
         facts={[
           ["100+", "Acres"],
           ["₹44.99 L*", "Homes from"],
-          ["0 min", "To the station"],
+          ["On site", "Railway station"],
         ]}
         cta={{ href: "#visit", label: "Book a site visit" }}
         more={{ href: HOMES, label: "See the homes" }}
@@ -32,7 +32,7 @@ export default function CityPage() {
       <div className="over" data-ground="light">
         <Pin className="say" label="About Swaminarayan City">
           <div className="say-stage">
-            <Words text="A railway station, a school, a temple, a high street and a palace of a clubhouse, on more than 100 acres beside the river. This is not another building. It is a city within the city, and it is already here." />
+            <Words text="A railway station, a school, a temple, shops and a big clubhouse, all on more than 100 acres next to the river. This is not just one building. It is a complete township, and you can come and see it today." />
           </div>
         </Pin>
 
@@ -42,16 +42,16 @@ export default function CityPage() {
           label="The clubhouse, from day to night"
           before={
             <>
-              <h2>Built. Open. Yours.</h2>
-              <p>The clubhouse is finished and in use. Nothing here is a promise.</p>
+              <h2>Built. Ready. Open.</h2>
+              <p>The clubhouse is complete and already in use. Come and see it for yourself.</p>
             </>
           }
           after={
             <>
-              <h2>Then the lights come on.</h2>
-              <p>Cinema at eight. Dinner at Hidden Oak. Home is a lift ride away.</p>
+              <h2>Beautiful at night too.</h2>
+              <p>Watch a movie, have dinner at Hidden Oak, and be home in minutes.</p>
               <Link className="pill" href={CLUB}>
-                Tour the clubhouse
+                See the clubhouse
               </Link>
             </>
           }
@@ -61,9 +61,9 @@ export default function CityPage() {
           <Figures items={cityFigures} />
           <div className="facts-grid">
             <h2>
-              Everything
+              All inside
               <br />
-              inside the gates
+              the township
             </h2>
             <ul>
               {insideTownship.map((item) => (
@@ -88,12 +88,12 @@ export default function CityPage() {
         <Visit
           title={
             <>
-              Come at four.
+              Come and see
               <br />
-              Stay for the sunset.
+              Swaminarayan City.
             </>
           }
-          copy="Walk the clubhouse, see a home at Tower Calista, then watch the river as the light goes. A relationship manager will plan your visit and share current prices and offers."
+          copy="See the clubhouse and the homes at Tower Calista, and stay to watch the sunset over the river. Our team will plan your visit and share the latest prices and offers."
           project="Swaminarayan City"
         />
         <Footer />

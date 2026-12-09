@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 const description =
-  "Swaminarayan Group has built homes in Kalyan–Dombivli since 2006. Explore Swaminarayan City, a 100+ acre township in Dombivli West with a clubhouse that is built and open, and our new address in Dombivli East.";
+  "Swaminarayan Group has been building homes in Kalyan–Dombivli since 2006. See Swaminarayan City, our 100+ acre township in Dombivli West with a ready clubhouse, and our new project in Dombivli East.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.swaminarayan-group.com"),

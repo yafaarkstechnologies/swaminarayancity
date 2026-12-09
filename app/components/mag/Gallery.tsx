@@ -101,7 +101,7 @@ export function GalleryProvider({ children }: { children: ReactNode }) {
             <footer>
               <p>
                 {photo.cap}
-                <span>{photo.ai ? "Digitally enhanced from a photograph taken on site, 28 October 2026" : "Photographed on site, " + photo.time + ", 28 October 2026"}</span>
+                <span>{photo.ai ? "Real photo taken on site, 28 October 2026, then edited" : "Real photo taken on site, " + photo.time + ", 28 October 2026"}</span>
               </p>
               <ul>
                 {space.ids.map((id, n) => (

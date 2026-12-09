@@ -28,7 +28,7 @@ const places: Place[] = [
   {
     name: "Nav Dombivli station",
     minutes: 0,
-    note: "Within the premises",
+    note: "Inside the township",
     at: HOME,
   },
   {
@@ -48,7 +48,7 @@ const places: Place[] = [
   {
     name: "Thane · Viviana Mall",
     minutes: 15,
-    note: "Shopping, offices and the city",
+    note: "Malls, offices and more",
     at: [72.9716, 19.20873],
     route: "thane",
   },
@@ -364,9 +364,9 @@ export default function CityMap({ coming }: { coming: string[] }) {
 
         <div className="mp-panel">
           <h2 id="mp-title">
-            Minutes,
+            Close to
             <br />
-            <em>not hours.</em>
+            <em>everything.</em>
           </h2>
           <div className="mp-sheet">
             <ol className="mp-list">
@@ -398,16 +398,16 @@ export default function CityMap({ coming }: { coming: string[] }) {
                 {cur.route ? "Directions" : "Open in Google Maps"} ↗
               </a>
             </div>
-            <p className="mp-fine">Travel times are indicative, by road. Routes from OpenStreetMap.</p>
+            <p className="mp-fine">Travel times are approximate, by road. Map routes from OpenStreetMap.</p>
           </div>
         </div>
       </div>
 
       <div className="mp-coming">
         <h3>
-          And the region
+          New roads and metro
           <br />
-          <em>is coming to you.</em>
+          <em>coming up nearby.</em>
         </h3>
         <ol>
           {coming.map((item, n) => (

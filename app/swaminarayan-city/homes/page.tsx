@@ -7,7 +7,7 @@ import "../../pages-homes.css";
 export const metadata: Metadata = {
   title: "Homes & Prices at Swaminarayan City",
   description:
-    "1, 2 and 3 BHK homes at Tower Calista, Swaminarayan City, Dombivli West, from ₹44.99 Lacs*. River views, a clubhouse that is built and open, and a railway station inside the township.",
+    "1, 2 and 3 BHK homes at Tower Calista, Swaminarayan City, Dombivli West, from ₹44.99 Lacs*. River views, a ready clubhouse and a railway station inside the township.",
 };
 
 /**
@@ -32,7 +32,7 @@ export default function HomesPage() {
             <em>price.</em>
           </>
         }
-        copy="Share your number and a relationship manager will call with floor plans, current prices, offers and availability at Tower Calista."
+        copy="Share your number and our team will call you with floor plans, the latest prices, offers and available homes at Tower Calista."
         project="Swaminarayan City"
         photo="175954"
       />

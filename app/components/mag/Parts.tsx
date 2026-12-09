@@ -62,7 +62,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section className="fq" aria-labelledby="faq-title">
       <h2 id="faq-title">
-        Good
+        Common
         <br />
         questions
       </h2>
@@ -98,7 +98,7 @@ export function Visit({ title, copy, project, photo = "182200" }: { title: React
               </dd>
             </div>
             <div>
-              <dt>Write</dt>
+              <dt>Email</dt>
               <dd>
                 <a href={"mailto:" + email}>{email}</a>
               </dd>
@@ -157,7 +157,7 @@ export function Footer() {
           </a>
           .
         </p>
-        <p>© {new Date().getFullYear()} Swaminarayan Group. Homes and communities across Kalyan–Dombivli since 2006.</p>
+        <p>© {new Date().getFullYear()} Swaminarayan Group. Building homes in Kalyan–Dombivli since 2006.</p>
       </div>
     </footer>
   );

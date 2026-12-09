@@ -65,9 +65,9 @@ export default function Spaces() {
               <br />
               inside
             </h2>
-            <p>A clubhouse most hotels would envy, and it is already open. Tap any room to see it as it stands today.</p>
+            <p>A clubhouse as good as a big hotel, and it is already open. Tap any room to see real photos.</p>
             <Link className="pill" href={CLUB}>
-              Tour the whole clubhouse
+              See the full clubhouse
             </Link>
           </div>
           {spaces.map((item) => {

@@ -212,9 +212,9 @@ export function Wall() {
         <h2 id="wl-title">
           Twelve rooms.
           <br />
-          <em>Drag to wander.</em>
+          <em>Drag to look around.</em>
         </h2>
-        <p>Every room on this wall is built and open. Choose any photograph to see the whole room.</p>
+        <p>Every room here is ready and open. Tap any photo to see more of that room.</p>
       </div>
       <div className="wl-stage" ref={stage}>
         {tiles.map((tile) => {
@@ -266,9 +266,9 @@ export function Duo({ city, east }: { city: string; east: string }) {
     <section className="duo tn" data-tone="night" data-ground="dark" aria-labelledby="duo-title">
       <div className="duo-head">
         <h2 id="duo-title">
-          Two addresses.
+          Two projects.
           <br />
-          <em>One builder.</em>
+          <em>One trusted builder.</em>
         </h2>
       </div>
       <div className="duo-row" ref={row} data-open={open === null ? undefined : open}>
@@ -285,13 +285,13 @@ export function Duo({ city, east }: { city: string; east: string }) {
             <b>01 · Dombivli West</b>
             <span className="duo-name">Swaminarayan City</span>
             <span className="duo-more">
-              <span>A township of more than 100 acres beside the river, with its own station, temple, school and a clubhouse that is already open.</span>
+              <span>A 100+ acre township next to the river, with its own railway station, temple, school and a ready clubhouse.</span>
               <span className="duo-facts">
                 <i>100+ acres</i>
                 <i>1, 2 &amp; 3 BHK</i>
                 <i>From ₹44.99 L*</i>
               </span>
-              <span className="pill">Explore the township</span>
+              <span className="pill">See Swaminarayan City</span>
             </span>
           </span>
         </Link>
@@ -310,8 +310,8 @@ export function Duo({ city, east }: { city: string; east: string }) {
             <b>02 · Dombivli East</b>
             <span className="duo-name">Dombivli East</span>
             <span className="duo-more">
-              <span>A new address from Swaminarayan Group, in the heart of Dombivli East. Plans and prices are on their way.</span>
-              <span className="pill">Register your interest</span>
+              <span>Our new project in the heart of Dombivli East. Plans and prices coming soon.</span>
+              <span className="pill">Register now</span>
             </span>
           </span>
         </Link>

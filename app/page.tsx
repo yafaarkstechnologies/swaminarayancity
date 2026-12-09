@@ -24,13 +24,13 @@ export default function HomePage() {
           tall="182156"
           title={[
             <span key="a">
-              <i>Homes</i> <i>built</i>
+              <i>Trusted</i> <i>homes</i>
             </span>,
             <em key="b">
-              <i>to be</i> <i>lived in.</i>
+              <i>in</i> <i>Dombivli.</i>
             </em>,
           ]}
-          line="Swaminarayan Group has built residences and townships in Kalyan–Dombivli since 2006."
+          line="Swaminarayan Group has been building homes in Kalyan–Dombivli since 2006. More than 3,600 families live in our homes today."
           facts={[
             ["20", "Years"],
             ["3,600+", "Families"],
@@ -38,10 +38,10 @@ export default function HomePage() {
           ]}
           caption={
             <>
-              The clubhouse at Swaminarayan City. <em>Finished, and open.</em>
+              The clubhouse at Swaminarayan City. <em>Ready and open.</em>
             </>
           }
-          cta={{ href: "/contact", label: "Arrange a visit" }}
+          cta={{ href: "/contact", label: "Book a site visit" }}
         />
       </div>
 
@@ -55,10 +55,10 @@ export default function HomePage() {
 
       <Numbers
         items={[
-          { to: 20, label: "Years building in Kalyan–Dombivli" },
-          { to: 3600, suffix: "+", label: "Families at home with us" },
+          { to: 20, label: "Years of building in Kalyan–Dombivli" },
+          { to: 3600, suffix: "+", label: "Families living in our homes" },
           { to: 100, suffix: "+", label: "Acres at Swaminarayan City" },
-          { to: 6, label: "MahaRERA phases registered" },
+          { to: 6, label: "Phases registered with MahaRERA" },
         ]}
       />
 
@@ -73,7 +73,7 @@ export default function HomePage() {
               <em>for yourself.</em>
             </>
           }
-          copy="Tell us which project interests you. A relationship manager will call, plan your site visit and share current prices and offers."
+          copy="Tell us which project you are interested in. Our team will call you, fix your site visit and share the latest prices and offers."
         />
         <Footer />
       </div>

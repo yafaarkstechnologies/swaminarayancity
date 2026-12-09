@@ -53,8 +53,8 @@ export function Intro({ children }: { children?: ReactNode }) {
   return (
     <section className="itr tn" data-tone="ivory" data-ground="light" aria-label="About Swaminarayan Group">
       <p className="itr-say" data-rv>
-        We build homes <Chip id="182100" /> you arrive at with pride, rooms <Chip id="182526" /> that welcome you like a hotel, evenings{" "}
-        <Chip id="162750" /> spent downstairs, and a river <Chip id="175613" /> that is always in view.
+        We build homes <Chip id="182100" /> families are proud of, a clubhouse <Chip id="182526" /> for everyone, a cinema{" "}
+        <Chip id="162750" /> close to home, and a river <Chip id="175613" /> you can see from your window.
       </p>
       {children && <div className="itr-foot">{children}</div>}
     </section>
@@ -204,10 +204,10 @@ const AW = 4800;
 const AH = 2700;
 /** Places on the evening aerial render (/renders/aerial-evening-xl.webp), in percent of the picture. */
 const stops = [
-  { x: 50, y: 13, name: "The riverfront", copy: "Gardens, promenades and jetties along the water, at the township’s edge." },
-  { x: 28, y: 45, name: "The temple", copy: "Maharashtra’s biggest Swaminarayan temple, set in its own courtyard at the heart of the plan." },
-  { x: 54, y: 41, name: "The clubhouse", copy: "The palace front you have just walked through. Here it is in the plan, and below as it stands today.", photo: "181107" },
-  { x: 76, y: 38, name: "The residences", copy: "Towers set around landscaped decks, looking out over the river and the hills." },
+  { x: 50, y: 13, name: "The river side", copy: "Gardens and walking paths along the river, at the edge of the township." },
+  { x: 28, y: 45, name: "The temple", copy: "Maharashtra’s biggest Swaminarayan temple, in the middle of the township." },
+  { x: 54, y: 41, name: "The clubhouse", copy: "Here is the clubhouse on the plan. Below is a real photo of it today.", photo: "181107" },
+  { x: 76, y: 38, name: "The homes", copy: "Towers with gardens around them, facing the river and the hills." },
 ];
 
 /**
@@ -274,7 +274,7 @@ export function Aerial({ film }: { film?: boolean }) {
             <br />
             <em>from the air.</em>
           </h2>
-          <p>More than 100 acres on a bend in the river. Scroll to fly in.</p>
+          <p>More than 100 acres next to the river. Scroll down to take a closer look.</p>
           {film && <FilmButton />}
         </div>
 
@@ -344,9 +344,9 @@ export function Numbers({ items }: { items: { to: number; suffix?: string; label
     <section className="nms tn" data-tone="blue" data-ground="dark" aria-labelledby="nms-title">
       <i className="nms-sun" aria-hidden="true" />
       <h2 id="nms-title">
-        Twenty years of building,
+        20 years of building
         <br />
-        <em>in one region.</em>
+        <em>in Kalyan–Dombivli.</em>
       </h2>
       <dl>
         {items.map((item) => (

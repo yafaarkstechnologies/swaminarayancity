@@ -8,9 +8,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  ["We call you", "A relationship manager rings to understand what you are looking for and fix a time that suits you."],
-  ["You walk the township", "The clubhouse, the homes at Tower Calista and the river. Come around four and stay for the sunset."],
-  ["You get the numbers", "Floor plans, today’s prices, offers and availability, with no pressure to decide on the day."],
+  ["We call you", "Our team calls you to understand what you need and to fix a time that suits you."],
+  ["You visit the township", "See the clubhouse, the homes at Tower Calista and the river. Come around 4 pm and stay for the sunset."],
+  ["You get all the details", "Floor plans, the latest prices, offers and available homes. There is no pressure to decide on the same day."],
 ];
 
 export default function ContactPage() {
@@ -25,7 +25,7 @@ export default function ContactPage() {
               site visit.
             </>
           }
-          copy="Fill in the form and a relationship manager will call you. Or pick up the phone now; we would rather talk than type."
+          copy="Fill in the form and our team will call you. Or call us now, we are happy to help."
         />
 
         <section className="inc" aria-labelledby="steps-title">
@@ -53,8 +53,8 @@ export default function ContactPage() {
             </h2>
             <div>
               <p>
-                Swaminarayan City, Neo Thane, Dombivli West, Maharashtra. Nav Dombivli station is inside the township; Kopar station is
-                about three minutes away and Dombivli station about five.
+                Swaminarayan City, Neo Thane, Dombivli West, Maharashtra. Nav Dombivli railway station is inside the township. Kopar station is
+                about 3 minutes away and Dombivli station about 5 minutes away.
               </p>
               <a className="pill is-solid" href={mapUrl} target="_blank" rel="noopener noreferrer">
                 Open in Google Maps

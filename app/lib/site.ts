@@ -20,52 +20,52 @@ export const projectNames = ["Swaminarayan City", "Dombivli East"];
 /** What each place offers, and the line that sells it. Keyed by the ids in shoot.ts. */
 export const rooms: Record<string, { pitch: string; inside: string[] }> = {
   arrival: {
-    pitch: "You come home past a lion fountain, under a carriage porch, to a facade lit in gold. This is what your guests see first.",
-    inside: ["Lion fountain forecourt", "Carriage porch", "Colonnaded facade, lit at night", "Glass entrance doors"],
+    pitch: "The clubhouse entrance has a lion fountain, a covered porch and a front that lights up at night. It is the first thing your guests see.",
+    inside: ["Lion fountain", "Covered porch", "Front lit up at night", "Glass entrance doors"],
   },
   lobby: {
-    pitch: "An inlaid marble floor, a chandelier under a gold dome and leather lounges to wait in. A hotel-lobby welcome, every single day.",
-    inside: ["Inlaid marble floor", "Chandelier under a gold dome", "Leather lounges", "The rotunda, ringed in brass lattice"],
+    pitch: "A marble floor, a big chandelier under a golden dome and leather sofas. It feels like a hotel lobby, every day.",
+    inside: ["Marble floor", "Chandelier under a golden dome", "Leather sofas", "Round sitting area"],
   },
   cinema: {
-    pitch: "Your own cinema, a lift ride from your sofa. Tiered leather recliners, the lights down, and nobody talking in the row behind.",
-    inside: ["Tiered leather recliners", "Red cove lighting", "A poster-lined corridor"],
+    pitch: "Your own cinema, close to home. Big leather recliner seats, set in rows like a real movie hall.",
+    inside: ["Leather recliner seats", "Movie hall lighting", "Movie poster corridor"],
   },
   fitness: {
-    pitch: "A full fitness club with a wall of windows. Cardio in the evening sun, a serious strength floor, and all of it downstairs.",
-    inside: ["Cardio along the windows", "Strength floor with racks and plates", "Reception lounge"],
+    pitch: "A full gym with big windows. Treadmills, cycles, weights and machines, all close to home.",
+    inside: ["Treadmills and cycles by the windows", "Weights and machines", "Reception and sitting area"],
   },
   spa: {
-    pitch: "The week ends here. Jacuzzi rooms, a timber-lined sauna and a quiet corridor that ends at a stone Buddha.",
-    inside: ["Jacuzzi rooms", "Sauna", "Mosaic Buddha niche"],
+    pitch: "Relax at the end of the week. Jacuzzi rooms, a sauna and a calm, quiet space.",
+    inside: ["Jacuzzi rooms", "Sauna", "Buddha statue"],
   },
   games: {
-    pitch: "Three billiards tables under a pressed ceiling, then table tennis, air hockey, foosball and chess. Evenings sort themselves out.",
+    pitch: "Three billiards tables, plus table tennis, air hockey, foosball and chess. A fun place to spend the evening.",
     inside: ["Three billiards tables", "Table tennis and air hockey", "Foosball, chess and card tables"],
   },
   music: {
-    pitch: "A real stage with a drum kit, keys and guitars, in a room built to hold the sound. For the band, or the child who wants to be one.",
-    inside: ["Stage", "Drum kit", "Keyboard and guitars", "Acoustic panelling"],
+    pitch: "A real stage with drums, a keyboard and guitars, in a room with sound panels on the walls. For music lovers of every age.",
+    inside: ["Stage", "Drums", "Keyboard and guitars", "Sound panels on the walls"],
   },
   kids: {
     pitch: "An indoor play room with a ball pool, slides and a climbing frame. Air conditioned, colourful and close to home.",
     inside: ["Ball pool", "Slides", "Climbing frame"],
   },
   library: {
-    pitch: "Work from home without working at home. Shared desks and glass-fronted bookcases, a short walk from your front door.",
-    inside: ["Glass-fronted bookcases", "Shared desks"],
+    pitch: "A quiet place to read, study or work, close to home. Desks and shelves full of books.",
+    inside: ["Book shelves", "Desks to work at"],
   },
   dance: {
-    pitch: "A long, curved studio with a mirror at one end, a wall of arches down the side and stage lighting overhead. For a dance class in the morning and sangeet rehearsals at night.",
-    inside: ["Mirror wall", "Wall of arched windows", "Stage and effect lighting", "Open floor"],
+    pitch: "A big studio with a mirror wall and stage lights. For a dance class in the morning and sangeet practice at night.",
+    inside: ["Mirror wall", "Tall windows", "Stage lights", "Open floor"],
   },
   banquet: {
-    pitch: "A black and white marble floor, a wall of arched windows and three crystal chandeliers. The room for the days your family will talk about for years.",
-    inside: ["Marble floor", "Crystal chandeliers", "Arched windows"],
+    pitch: "A big hall with a marble floor, tall windows and three crystal chandeliers. Book it for weddings, birthdays and your family’s special days.",
+    inside: ["Marble floor", "Crystal chandeliers", "Tall windows"],
   },
   oak: {
-    pitch: "Hidden Oak is the clubhouse’s own restaurant: curved booths, wicker lamps and arched windows, with a bar of lit glass shelves. Outside, a lawn with canopies faces the sunset.",
-    inside: ["Booths and tables by arched windows", "Bar counter", "Arched corridor", "Lawn with canopies"],
+    pitch: "Hidden Oak is the restaurant inside the clubhouse, with comfortable seating and a bar counter. Outside, there is a garden facing the sunset.",
+    inside: ["Tables and seating by the windows", "Bar counter", "Corridor to the restaurant", "Garden with sit-outs"],
   },
 };
 
@@ -73,7 +73,7 @@ export const cityFigures = [
   ["100+", "Acres"],
   ["₹44.99 L*", "Homes from"],
   ["6", "MahaRERA phases"],
-  ["0 min", "To the railway station"],
+  ["On site", "Railway station"],
 ];
 
 export const groupFigures = [
@@ -84,18 +84,18 @@ export const groupFigures = [
 ];
 
 export const insideTownship = [
-  "Nav Dombivli station within the premises",
+  "Nav Dombivli railway station, inside the township",
   "Maharashtra’s biggest Swaminarayan temple",
   "Singhania International School",
-  "A high street: Zudio, Reliance Smart, MR DIY, Lenskart, KFC",
-  "A palace-style clubhouse, built and open",
-  "Gardens and promenades beside the river",
+  "Shops: Zudio, Reliance Smart, MR DIY, Lenskart, KFC",
+  "A big clubhouse, ready and open",
+  "Gardens and walking paths by the river",
 ];
 
 export const homeTypes = [
-  { bhk: "1 BHK", name: "The Essential", copy: "A smart first home, shaped around light and easy upkeep." },
-  { bhk: "2 BHK", name: "The Signature", copy: "Room to grow, with separate living and private spaces." },
-  { bhk: "3 BHK", name: "The Grand", copy: "The most expansive layout, for larger families." },
+  { bhk: "1 BHK", name: "First home", copy: "A good first home. Bright, airy and easy to look after." },
+  { bhk: "2 BHK", name: "Family home", copy: "More space for a growing family, with a separate living room and two bedrooms." },
+  { bhk: "3 BHK", name: "Big family home", copy: "Our biggest home, with three bedrooms for large families." },
 ];
 
 export const minutes = [
@@ -115,11 +115,11 @@ export const coming = [
 ];
 
 export const years = [
-  ["2006", "Swaminarayan Group is founded, to build in Kalyan–Dombivli."],
+  ["2006", "Swaminarayan Group starts building homes in Kalyan–Dombivli."],
   ["2018", "The first phase of Swaminarayan City is registered."],
-  ["2021", "Recognised at the Times Real Estate Conclave Awards."],
-  ["2023", "Recognised at the TV9 Sweet Home Real Estate Excellence Awards."],
-  ["Today", "More than 3,600 families live in homes the group has built."],
+  ["2021", "Award at the Times Real Estate Conclave Awards."],
+  ["2023", "Award at the TV9 Sweet Home Real Estate Excellence Awards."],
+  ["Today", "More than 3,600 families live in homes we have built."],
 ];
 
 export const awards = ["TV9 Sweet Home Real Estate Excellence Awards, 2023", "Times Real Estate Conclave Awards, 2021", "City Beautification & Cleanliness Award"];
@@ -150,26 +150,26 @@ export const reasons = [
 export const faqs = [
   {
     q: "Where is Swaminarayan City?",
-    a: "In Neo Thane, Dombivli West, beside the river. Nav Dombivli station is within the premises; Kopar station is about three minutes away and Dombivli station about five (indicative, by road).",
+    a: "In Neo Thane, Dombivli West, next to the river. Nav Dombivli railway station is inside the township. Kopar station is about 3 minutes away and Dombivli station about 5 minutes away by road.",
   },
   {
     q: "What homes are available?",
-    a: "1, 2 and 3 BHK residences at Tower Calista, from ₹44.99 Lacs*. A relationship manager will share floor plans, current prices and availability.",
+    a: "1, 2 and 3 BHK homes at Tower Calista, starting from ₹44.99 Lacs*. Our team will share floor plans, the latest prices and which homes are available.",
   },
   {
     q: "Is the clubhouse ready?",
-    a: "Yes. The clubhouse is built and open: lobby, rotunda, cinema, spa, fitness club, games, children’s play room, music room, library and work lounge, dance studio, banquet hall and the Hidden Oak restaurant. Every photograph on this site was taken there.",
+    a: "Yes. The clubhouse is ready and open. It has a lobby, a cinema, a spa, a gym, a games room, a kids’ play room, a music room, a library, a dance studio, a banquet hall and the Hidden Oak restaurant. The clubhouse photos on this website are real photos, taken there.",
   },
   {
     q: "What else is inside the township?",
-    a: "Maharashtra’s biggest Swaminarayan temple, Singhania International School, a high street with Zudio, Reliance Smart, MR DIY, Lenskart and KFC, a railway station, and gardens and promenades along the river.",
+    a: "Maharashtra’s biggest Swaminarayan temple, Singhania International School, shops like Zudio, Reliance Smart, MR DIY, Lenskart and KFC, a railway station, and gardens and walking paths along the river.",
   },
   {
     q: "Is the project registered with MahaRERA?",
     a: "Yes, in six phases: P51700018305, P51700019326, P51700031749, P51700049570, P51700055644 and PR1331012601194.",
   },
   {
-    q: "How do I visit?",
-    a: "Book a site visit with the form or call the sales team. A relationship manager will plan your visit, walk you through the clubhouse and show you the homes.",
+    q: "How do I book a site visit?",
+    a: "Fill in the form or call our sales team. We will fix a time for you, show you around the clubhouse and show you the homes.",
   },
 ];

@@ -109,16 +109,16 @@ export function Drafting() {
           <h1 id="page-title">
             Dombivli East.
             <br />
-            <em>Being drawn now.</em>
+            <em>Coming soon.</em>
           </h1>
           <div className="ed-side">
-            <p>A new address from Swaminarayan Group, in the heart of Dombivli East. Plans and prices are on their way. Register, and you will see them first.</p>
+            <p>Our new project in the heart of Dombivli East. Plans and prices will be out soon. Register now and you will get them first.</p>
             <a className="pill is-solid" href="#visit">
-              Register your interest
+              Register now
             </a>
           </div>
         </div>
-        <p className="ed-note">An illustration, not the project’s plan</p>
+        <p className="ed-note">Drawing for illustration only. Not the actual project plan.</p>
       </div>
     </section>
   );
@@ -127,12 +127,12 @@ export function Drafting() {
 /* ——— What we finished last time ——— */
 
 const proof = [
-  { id: "182100", say: "The forecourt" },
+  { id: "182100", say: "The entrance" },
   { id: "182526", say: "The lobby" },
   { id: "162622", say: "The cinema" },
-  { id: "171041", say: "The fitness club" },
+  { id: "171041", say: "The gym" },
   { id: "161735", say: "The banquet hall" },
-  { id: "160738", say: "Hidden Oak" },
+  { id: "160738", say: "Hidden Oak restaurant" },
 ];
 
 /**
@@ -153,12 +153,12 @@ export function Proof() {
       <div className="pf-stage">
         <div className="pf-head">
           <h2 id="pf-title">
-            Before you trust a drawing,
+            See what we have
             <br />
-            <em>see what we finished last time.</em>
+            <em>already built.</em>
           </h2>
           <div>
-            <p>The clubhouse at Swaminarayan City, photographed on site on 28 October 2026. Built and open, by the team now drawing Dombivli East.</p>
+            <p>The clubhouse at Swaminarayan City, photographed on 28 October 2026. It is ready and open, and it was built by the same team that is now planning Dombivli East.</p>
             <Link className="pill" href={CITY}>
               Visit Swaminarayan City
             </Link>
@@ -188,18 +188,18 @@ export function Proof() {
 /* ——— First in line ——— */
 
 const steps = [
-  ["Register your interest", "Leave your name and number with the form below. It takes a minute."],
-  ["See it first", "Plans, prices and availability for Dombivli East come to you before anyone else."],
-  ["Come and visit", "A relationship manager invites you to see the site, and the homes we have already built."],
+  ["Register", "Fill in your name and number in the form below. It takes one minute."],
+  ["Get the details first", "You get the plans, prices and available homes in Dombivli East before anyone else."],
+  ["Visit the site", "Our team will invite you to see the site, and the homes we have already built."],
 ];
 
 export function First() {
   return (
     <section className="fs" data-ground="light" aria-labelledby="fs-title">
       <h2 id="fs-title">
-        Be first
+        How it
         <br />
-        <em>in line.</em>
+        <em>works.</em>
       </h2>
       <ol>
         {steps.map(([title, copy], n) => (
@@ -211,7 +211,7 @@ export function First() {
         ))}
       </ol>
       <a className="pill is-solid" href="#visit">
-        Register your interest
+        Register now
       </a>
     </section>
   );

@@ -11,7 +11,7 @@ type Frame = { src: string; id?: string; tall?: string; c: string; alt: string; 
 const render = (name: string, alt: string, c = "#3a3128"): Frame => ({ src: "/renders/" + name + ".webp", c, alt, label: "Artist’s impression" });
 const photo = (id: string, tall?: string): Frame => {
   const s = shot(id);
-  return { src: s.src, id, tall, c: s.c, alt: s.alt, label: "Photographed from the towers, 28 October 2026" };
+  return { src: s.src, id, tall, c: s.c, alt: s.alt, label: "Real photo from the towers, 28 October 2026" };
 };
 
 /* ——— The rise: from the street to the view ——— */
@@ -66,7 +66,7 @@ export function Rise({ price }: { price: string }) {
             <br />
             <em>&amp; prices.</em>
           </h1>
-          <p>1, 2 and 3 BHK homes at Tower Calista, Swaminarayan City. Scroll up the tower.</p>
+          <p>1, 2 and 3 BHK homes at Tower Calista, Swaminarayan City, Dombivli West. Scroll down to see more.</p>
         </div>
         <div className="rs-copy" data-on={on === 1 ? "" : undefined} aria-hidden={on !== 1}>
           <p className="rs-big">
@@ -77,9 +77,9 @@ export function Rise({ price }: { price: string }) {
         </div>
         <div className="rs-copy is-last" data-on={on === 2 ? "" : undefined} aria-hidden={on !== 2}>
           <p className="rs-big">
-            The river
+            With a view
             <br />
-            <em>comes with it.</em>
+            <em>of the river.</em>
           </p>
           <p className="rs-price">
             From <b>{price}</b>
@@ -125,11 +125,11 @@ export function Plans({ plans }: { plans: Plan[] }) {
     <section className="pl" id="plans" data-ground="light" aria-labelledby="pl-title">
       <div className="pl-head">
         <h2 id="pl-title">
-          Three homes.
+          Three home sizes.
           <br />
-          <em>One address.</em>
+          <em>Choose yours.</em>
         </h2>
-        <p>Every home at Tower Calista is planned around light and air, with a balcony to take the evening on. Choose the size that fits your family.</p>
+        <p>Every home at Tower Calista gets good light and fresh air, and has a balcony. Choose the size that suits your family.</p>
       </div>
       <ul className="pl-row">
         {plans.map((plan, n) => {
@@ -163,7 +163,7 @@ export function Plans({ plans }: { plans: Plan[] }) {
           );
         })}
       </ul>
-      <p className="pl-fine">Artist’s impressions. Interiors, furniture and finishes are indicative and not part of the home. Ask for the floor plans for room sizes.</p>
+      <p className="pl-fine">Artist’s impressions. Furniture and interiors are only for reference and do not come with the home. Ask us for floor plans and room sizes.</p>
     </section>
   );
 }
@@ -171,12 +171,12 @@ export function Plans({ plans }: { plans: Plan[] }) {
 /* ——— Around the home: the rooms on a turning ring ——— */
 
 const rooms = [
-  { room: "The living room", line: "Light from the balcony door, all afternoon.", img: "22", alt: "Artist's impression of a living room with a dining table, a sofa and a balcony door" },
-  { room: "The dining table", line: "Room for everyone at Sunday lunch.", img: "24", alt: "Artist's impression of a laid dining table under a wall clock" },
-  { room: "The kitchen", line: "A window over the counter, so whoever cooks still sees the sky.", img: "26", alt: "Artist's impression of a kitchen with a window above the counter" },
-  { room: "The main bedroom", line: "Warm light, quiet walls and a long night’s sleep.", img: "30", alt: "Artist's impression of a bedroom with a panelled wall and a round mirror" },
-  { room: "The second bedroom", line: "A wardrobe wall, and space to make it yours.", img: "31", alt: "Artist's impression of a bedroom with a wardrobe wall and curtains" },
-  { room: "The balcony", line: "A swing seat, a timber deck and the open sky.", img: "balcony", alt: "Artist's impression of a balcony with a hanging chair and a timber deck" },
+  { room: "The living room", line: "Bright, with daylight from the balcony door.", img: "22", alt: "Artist's impression of a living room with a dining table, a sofa and a balcony door" },
+  { room: "The dining area", line: "Space for the whole family to eat together.", img: "24", alt: "Artist's impression of a laid dining table under a wall clock" },
+  { room: "The kitchen", line: "A window over the counter for light and fresh air.", img: "26", alt: "Artist's impression of a kitchen with a window above the counter" },
+  { room: "The master bedroom", line: "A calm, quiet room for a good night’s sleep.", img: "30", alt: "Artist's impression of a bedroom with a panelled wall and a round mirror" },
+  { room: "The second bedroom", line: "A full wardrobe wall, and space to set it up your way.", img: "31", alt: "Artist's impression of a bedroom with a wardrobe wall and curtains" },
+  { room: "The balcony", line: "Your own space to sit outside under the open sky.", img: "balcony", alt: "Artist's impression of a balcony with a hanging chair and a timber deck" },
 ];
 const step = 360 / rooms.length;
 
@@ -224,7 +224,7 @@ export function Round() {
           <p>{rooms[on].room}</p>
           <span>{rooms[on].line}</span>
         </div>
-        <p className="rg-fine">Artist’s impressions. Furniture and finishes are indicative and not part of the home.</p>
+        <p className="rg-fine">Artist’s impressions. Furniture and interiors are only for reference and do not come with the home.</p>
       </div>
     </section>
   );
@@ -234,12 +234,12 @@ export function Round() {
 
 const lines: [string, string][] = [
   ["A 1, 2 or 3 BHK home at Tower Calista", "from ₹44.99 L*"],
-  ["A palace-style clubhouse", "Built and open"],
-  ["A railway station", "In the premises"],
-  ["Singhania International School", "Inside the gates"],
-  ["Maharashtra’s biggest Swaminarayan temple", "Inside the gates"],
-  ["A high street of brands you know", "Inside the gates"],
-  ["Gardens and promenades", "Beside the river"],
+  ["A big clubhouse", "Ready and open"],
+  ["A railway station", "Inside the township"],
+  ["Singhania International School", "Inside the township"],
+  ["Maharashtra’s biggest Swaminarayan temple", "Inside the township"],
+  ["Shops of well-known brands", "Inside the township"],
+  ["Gardens and walking paths", "Next to the river"],
   ["The sunset over the river", "Every evening"],
 ];
 
@@ -259,11 +259,11 @@ export function Receipt() {
       <div className="rc-stage">
         <div className="rc-copy">
           <h2 id="rc-title">
-            What comes
+            What you get
             <br />
-            <em>with the address.</em>
+            <em>with your home.</em>
           </h2>
-          <p>Most homes come with four walls. A home at Swaminarayan City comes with a station, a school, a temple, a high street and a clubhouse that is already open.</p>
+          <p>When you buy a home at Swaminarayan City, you also get a railway station, a school, a temple, shops and a ready clubhouse, all inside the township.</p>
           <a className="pill is-solid" href="#visit">
             Get today’s price
           </a>
@@ -283,7 +283,7 @@ export function Receipt() {
                 </li>
               ))}
               <li className="rc-line is-total">
-                <span>Your new address</span>
+                <span>Your new home</span>
                 <i aria-hidden="true" />
                 <b>Ask for today’s price</b>
               </li>

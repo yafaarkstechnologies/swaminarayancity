@@ -104,14 +104,14 @@ export function Lights() {
         <div className="lt-copy">
           <p className="lt-count" aria-hidden="true">
             <b>0</b>
-            <span>families at home</span>
+            <span>families in our homes</span>
           </p>
           <h1 id="page-title">
-            3,600 homes
+            3,600+ families
             <br />
-            <em>with the lights on.</em>
+            <em>trust us.</em>
           </h1>
-          <p className="lt-line">Every window here is a family living in a home Swaminarayan Group built. Twenty years in Kalyan–Dombivli, and counting.</p>
+          <p className="lt-line">Each light here is one family living in a home built by Swaminarayan Group. 20 years in Kalyan–Dombivli, and still growing.</p>
         </div>
         <div className="lt-after">
           <p className="lt-big">
@@ -119,7 +119,7 @@ export function Lights() {
             <br />
             <em>still building.</em>
           </p>
-          <p>The clubhouse at Swaminarayan City, after dark. Finished, open, and the start of our largest address yet.</p>
+          <p>The clubhouse at Swaminarayan City, at night. It is ready and open. Swaminarayan City is our biggest project so far.</p>
         </div>
       </div>
     </section>
@@ -148,9 +148,9 @@ export function Since({ years }: { years: string[][] }) {
     <section className="sn" ref={ref} data-ground="light" aria-labelledby="sn-title">
       <div className="sn-stage">
         <h2 id="sn-title" className="sn-title">
-          Twenty years.
+          20 years
           <br />
-          <em>One region.</em>
+          <em>in Kalyan–Dombivli.</em>
         </h2>
         <ol className="sn-track" ref={track} style={{ "--n": years.length } as CSSProperties}>
           {years.map(([year, line], n) => (
@@ -177,9 +177,9 @@ export function Belief({ story }: { story: string[] }) {
   return (
     <section className="bl" data-ground="light" aria-labelledby="bl-title">
       <h2 id="bl-title">
-        Homes should elevate life,
+        A good home should
         <br />
-        <em>not distance people from it.</em>
+        <em>make life better.</em>
       </h2>
       <div className="bl-copy">
         {story.map((para) => (
@@ -200,9 +200,9 @@ export function Promises({ items }: { items: Pledge[] }) {
   return (
     <section className="pm" data-ground="dark" aria-labelledby="pm-title">
       <h2 id="pm-title" className="pm-title">
-        Four promises.
+        Four promises
         <br />
-        <em>All of them kept.</em>
+        <em>we keep.</em>
       </h2>
       <ol className="pm-stack">
         {items.map((item, n) => {
@@ -234,9 +234,9 @@ export function Awards({ awards }: { awards: string[] }) {
   return (
     <section className="aw" data-ground="dark" aria-labelledby="aw-title">
       <h2 id="aw-title">
-        Recognised
+        Awards
         <br />
-        <em>along the way.</em>
+        <em>we have won.</em>
       </h2>
       <ul>
         {awards.map((award) => {
@@ -258,9 +258,9 @@ export function Addresses({ city, east }: { city: string; east: string }) {
   return (
     <section className="ad" data-ground="light" aria-labelledby="ad-title">
       <h2 id="ad-title">
-        Two addresses.
+        Two projects.
         <br />
-        <em>One builder.</em>
+        <em>One trusted builder.</em>
       </h2>
       <div className="ad-row">
         <Link href={city} className="ad-card is-city">
@@ -272,7 +272,7 @@ export function Addresses({ city, east }: { city: string; east: string }) {
           </span>
           <span className="ad-text">
             <b>Swaminarayan City</b>
-            <span>A 100+ acre township in Dombivli West. The clubhouse is open; homes from ₹44.99 L*.</span>
+            <span>A 100+ acre township in Dombivli West. The clubhouse is open. Homes from ₹44.99 L*.</span>
           </span>
         </Link>
         <Link href={east} className="ad-card is-east">
@@ -286,7 +286,7 @@ export function Addresses({ city, east }: { city: string; east: string }) {
           </span>
           <span className="ad-text">
             <b>Dombivli East</b>
-            <span>A new address in the heart of Dombivli East. Being drawn now; register to see it first.</span>
+            <span>Our new project in the heart of Dombivli East. Coming soon. Register to get the details first.</span>
           </span>
         </Link>
       </div>

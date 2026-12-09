@@ -18,8 +18,8 @@ export default function Enquiry({ project }: { project?: string }) {
   if (sent) {
     return (
       <div className="eq is-done" role="status">
-        <h3>Thank you. We’ll be in touch shortly.</h3>
-        <p>A relationship manager will call you to plan your visit and share current prices.</p>
+        <h3>Thank you. We will call you soon.</h3>
+        <p>Our team will call you to fix your site visit and share the latest prices.</p>
         <button type="button" onClick={() => setSent(false)}>
           Send another request
         </button>
