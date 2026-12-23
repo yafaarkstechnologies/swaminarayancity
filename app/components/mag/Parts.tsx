@@ -146,10 +146,10 @@ export function Footer() {
           <a href={phone.href}>{phone.label}</a>
           <a href={"mailto:" + email}>{email}</a>
         </div>
+        <Logo className="ft-logo" large />
       </nav>
       <div className="ft-brand">
-        <Logo className="is-stacked" />
-        <p className="ft-name">Swaminarayan</p>
+        <p className="ft-name">Swaminarayan Group</p>
       </div>
       <div className="ft-fine">
         <p>
