@@ -5,15 +5,21 @@ export const CLUB = CITY + "/clubhouse";
 export const HOMES = CITY + "/homes";
 export const EAST = "/dombivli-east";
 
+/** The menu: the group's pages only. The clubhouse and the homes are reached from the Swaminarayan City page and the footer. */
 export const nav = [
   { href: "/", label: "Swaminarayan Group" },
   { href: CITY, label: "Swaminarayan City" },
-  { href: CLUB, label: "The clubhouse" },
-  { href: HOMES, label: "Homes & prices" },
   { href: EAST, label: "Dombivli East" },
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Book a visit" },
 ];
+
+/** Every project by the group, and how far along it is. */
+export const completed = ["Skylon", "Sky Avenue"];
+export const beingBuilt = ["Swaminarayan City", "Sky Marina", "Sky Heights"];
+
+/** Shops, food, bank and school inside the township. */
+export const inTownship = ["KFC", "Pizza Hut", "Domino’s", "Belgian Waffle", "Zudio", "Reliance Smart", "MR DIY", "Red Tape", "Lookwell", "Clove Dental", "TJSB Bank", "Singhania School"];
 
 export const projectNames = ["Swaminarayan City", "Dombivli East"];
 
@@ -28,7 +34,7 @@ export const rooms: Record<string, { pitch: string; inside: string[] }> = {
     inside: ["Marble floor", "Chandelier under a golden dome", "Leather sofas", "Round sitting area"],
   },
   cinema: {
-    pitch: "Your own cinema, close to home. Big leather recliner seats, set in rows like a real movie hall.",
+    pitch: "Your own mini theatre, close to home. Big leather recliner seats, set in rows like a real movie hall.",
     inside: ["Leather recliner seats", "Movie hall lighting", "Movie poster corridor"],
   },
   fitness: {
@@ -127,7 +133,7 @@ export const awards = ["TV9 Sweet Home Real Estate Excellence Awards, 2023", "Ti
 export const reasons = [
   {
     title: "See it before you buy",
-    copy: "The clubhouse at Swaminarayan City is built and open. On your site visit you walk through the cinema, the gym and the spa yourself. Every photograph on this site was taken there.",
+    copy: "The clubhouse at Swaminarayan City is built and open. On your site visit you walk through the mini theatre, the gym and the spa yourself. Every photograph on this site was taken there.",
     photo: "182526",
   },
   {
@@ -158,7 +164,7 @@ export const faqs = [
   },
   {
     q: "Is the clubhouse ready?",
-    a: "Yes. The clubhouse is ready and open. It has a lobby, a cinema, a spa, a gym, a games room, a kids’ play room, a music room, a library, a dance studio, a banquet hall and the Hidden Oak restaurant. The clubhouse photos on this website are real photos, taken there.",
+    a: "Yes. The clubhouse is ready and open. It has a lobby, a mini theatre, a spa, a gym, a games room, a kids’ play room, a music room, a library, a dance studio, a banquet hall and the Hidden Oak restaurant. The clubhouse photos on this website are real photos, taken there.",
   },
   {
     q: "What else is inside the township?",

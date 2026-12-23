@@ -129,7 +129,7 @@ export function Drafting() {
 const proof = [
   { id: "182100", say: "The entrance" },
   { id: "182526", say: "The lobby" },
-  { id: "162622", say: "The cinema" },
+  { id: "162622", say: "The Mini Theatre" },
   { id: "171041", say: "The gym" },
   { id: "161735", say: "The banquet hall" },
   { id: "160738", say: "Hidden Oak restaurant" },

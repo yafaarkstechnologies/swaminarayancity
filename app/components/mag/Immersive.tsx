@@ -266,9 +266,9 @@ export function Duo({ city, east }: { city: string; east: string }) {
     <section className="duo tn" data-tone="night" data-ground="dark" aria-labelledby="duo-title">
       <div className="duo-head">
         <h2 id="duo-title">
-          Two projects.
+          Our projects
           <br />
-          <em>One trusted builder.</em>
+          <em>in Kalyan–Dombivli.</em>
         </h2>
       </div>
       <div className="duo-row" ref={row} data-open={open === null ? undefined : open}>
@@ -280,8 +280,6 @@ export function Duo({ city, east }: { city: string; east: string }) {
             <Photo id={c.id} tall={twin(c.id)} sizes="(max-width: 820px) 100vw, 60vw" quality={85} />
           </span>
           <span className="duo-copy">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="duo-logo" src="/brand/sc-logo.webp" alt="" width={840} height={306} loading="lazy" />
             <b>01 · Dombivli West</b>
             <span className="duo-name">Swaminarayan City</span>
             <span className="duo-more">
@@ -298,13 +296,6 @@ export function Duo({ city, east }: { city: string; east: string }) {
         <Link className="duo-door is-east" href={east} onClick={tap(1)} data-open={open === 1 ? "" : undefined}>
           <span className="duo-tap" aria-hidden="true">
             Tap to open
-          </span>
-          {/* The logo's gold S would vanish on saffron, so here it is drawn in ink, with its red sun. */}
-          <span className="duo-mark" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="is-s" src="/brand/sg-mark-s.png" alt="" width={110} height={240} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/sg-mark-dot.png" alt="" width={110} height={240} />
           </span>
           <span className="duo-copy">
             <b>02 · Dombivli East</b>

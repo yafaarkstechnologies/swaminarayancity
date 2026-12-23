@@ -6,7 +6,7 @@ import "../../pages-club.css";
 export const metadata: Metadata = {
   title: "The Clubhouse at Swaminarayan City",
   description:
-    "The clubhouse at Swaminarayan City, Dombivli West, is ready and open: lobby, cinema, gym, spa, games room, music room, kids’ play room, library, dance studio, banquet hall and the Hidden Oak restaurant. See every room in real photos.",
+    "The clubhouse at Swaminarayan City, Dombivli West, is ready and open: lobby, mini theatre, gym, spa, games room, music room, kids’ play room, library, dance studio, banquet hall and the Hidden Oak restaurant. See every room in real photos.",
 };
 
 /**
@@ -29,7 +29,7 @@ export default function ClubhousePage() {
             <em>Being there is better.</em>
           </>
         }
-        copy="Book a visit to the clubhouse. Sit in the cinema, see the gym, and see the homes at Tower Calista on the same day."
+        copy="Book a visit to the clubhouse. Sit in the mini theatre, see the gym, and see the homes at Tower Calista on the same day."
         project="Swaminarayan City"
         photo="182157"
       />

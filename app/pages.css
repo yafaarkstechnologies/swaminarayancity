@@ -528,7 +528,7 @@
 
 .ft-nav {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px var(--gap);
   margin-bottom: clamp(56px, 8vw, 120px);
 }
@@ -539,6 +539,10 @@
   font-size: 0.68rem;
   letter-spacing: 0;
   line-height: 1.2;
+}
+
+.ft-nav a + h2 {
+  margin-top: 2.6em;
 }
 
 .ft-nav a {

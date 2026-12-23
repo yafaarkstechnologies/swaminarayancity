@@ -124,15 +124,17 @@ export function Footer() {
     <footer className="ft" data-ground="dark">
       <nav className="ft-nav" aria-label="Footer">
         <div>
-          <h2>Projects</h2>
-          <Link href={CITY}>Swaminarayan City</Link>
-          <Link href={EAST}>Dombivli East</Link>
-        </div>
-        <div>
           <h2>Swaminarayan City</h2>
           <Link href={CLUB}>The clubhouse</Link>
           <Link href={HOMES}>Homes &amp; prices</Link>
           <Link href={CITY + "#location"}>Location</Link>
+          <h2>Projects</h2>
+          <Link href={CITY}>Swaminarayan City</Link>
+          <Link href="/#projects">Sky Marina</Link>
+          <Link href="/#projects">Sky Heights</Link>
+          <Link href="/#projects">Sky Avenue</Link>
+          <Link href="/#projects">Skylon</Link>
+          <Link href={EAST}>Dombivli East</Link>
         </div>
         <div>
           <h2>The group</h2>

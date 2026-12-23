@@ -30,7 +30,7 @@ const promises = [
   },
   {
     title: "Amenities you will use",
-    copy: "A gym with real machines, a cinema with real seats, a restaurant with real tables. Nothing is just for show.",
+    copy: "A gym with real machines, a mini theatre with real seats, a restaurant with real tables. Nothing is just for show.",
     photo: "171058",
     note: "The gym, in use",
   },

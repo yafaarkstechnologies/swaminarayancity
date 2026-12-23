@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useAfterLoad, useScrolled } from "../../lib/useScrolled";
 import { shot } from "../../lib/shoot";
+import { inTownship } from "../../lib/site";
 
 type Pic = { src: string; w: number; h: number; c: string; alt: string; name: string };
 
@@ -50,6 +51,7 @@ export function Evening({ club, homes }: { club: string; homes: string }) {
   );
 
   return (
+    <>
     <section className="eve" data-tone="night" data-ground="dark" ref={ref} aria-labelledby="eve-title">
       <div className="eve-stage">
         {strip(dinner, "Hidden Oak restaurant, real photos", 0)}
@@ -84,5 +86,14 @@ export function Evening({ club, homes }: { club: string; homes: string }) {
         {strip(bed, "Bedrooms, artist's impressions", 1)}
       </div>
     </section>
+    <div className="eve-in" data-tone="night" data-ground="dark">
+      <h3 id="eve-in-title">In the township</h3>
+      <ul aria-labelledby="eve-in-title">
+        {inTownship.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+    </>
   );
 }

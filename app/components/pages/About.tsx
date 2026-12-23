@@ -258,9 +258,9 @@ export function Addresses({ city, east }: { city: string; east: string }) {
   return (
     <section className="ad" data-ground="light" aria-labelledby="ad-title">
       <h2 id="ad-title">
-        Two projects.
+        Our projects
         <br />
-        <em>One trusted builder.</em>
+        <em>in Kalyan–Dombivli.</em>
       </h2>
       <div className="ad-row">
         <Link href={city} className="ad-card is-city">

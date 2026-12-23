@@ -714,7 +714,7 @@ html[data-tone] .tn {
 .nms dl {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--gap);
   margin-top: clamp(56px, 8vw, 130px);
 }

@@ -93,7 +93,7 @@ const day = [
   { at: 19 * 60, space: "games", photo: "164935", line: "Billiards, table tennis, foosball or chess with family and friends." },
   { at: 19 * 60 + 45, space: "music", photo: "163904", line: "A real stage with drums, a keyboard and guitars, in a room with sound panels on the walls." },
   { at: 20 * 60 + 30, space: "spa", photo: "171811", line: "Relax in the jacuzzi or the sauna at the end of the day." },
-  { at: 21 * 60 + 15, space: "cinema", photo: "162622", line: "Watch a movie in your own cinema, on big leather recliner seats." },
+  { at: 21 * 60 + 15, space: "cinema", photo: "162622", line: "Watch a movie in your own mini theatre, on big leather recliner seats." },
   { at: 22 * 60 + 15, space: "oak", photo: "160738", line: "Dinner at Hidden Oak, the restaurant inside the clubhouse. Home is just minutes away." },
 ];
 

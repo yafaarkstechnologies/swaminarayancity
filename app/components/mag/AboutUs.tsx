@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, Fragment, useEffect, useRef } from "react";
-import { awards } from "../../lib/site";
+import { awards, beingBuilt, completed } from "../../lib/site";
 import { shot } from "../../lib/shoot";
 import { clamp, part, useScrolled } from "../../lib/useScrolled";
 
@@ -34,7 +34,7 @@ const frames = [
  * in percent of the screen on a desktop; px and py on a phone. w is its width in vw (phones double it).
  */
 const yard = [
-  { id: "162750", name: "The cinema", x: 13, y: 24, px: 22, py: 12, w: 15, r: -6 },
+  { id: "162750", name: "The Mini Theatre", x: 13, y: 24, px: 22, py: 12, w: 15, r: -6 },
   { id: "171046", name: "The gym", x: 33, y: 13, px: 64, py: 10, w: 12, r: 4 },
   { id: "160738", name: "Hidden Oak restaurant", x: 68, y: 14, px: 84, py: 22, w: 14, r: -3 },
   { id: "175605", name: "The river", x: 88, y: 30, px: 56, py: 77, w: 9, r: 6, tall: true },
@@ -195,7 +195,7 @@ function Backyard() {
             <em>right next to home.</em>
           </h2>
           <p>
-            A cinema, a gym, a restaurant, a library and the river, all a short walk from your home. Every resident can use them. It is a place
+            A mini theatre, a gym, a restaurant, a library and the river, all a short walk from your home. Every resident can use them. It is a place
             where neighbours meet and become friends.
           </p>
         </div>
@@ -267,15 +267,23 @@ function Close({ href }: { href: string }) {
         </span>
       </p>
 
-      <div className="abz-proof">
+      <div className="abz-proof" id="projects">
         <dl>
           <div data-rv>
             <dt>Completed</dt>
-            <dd>Skylon and Sky Avenue</dd>
+            <dd>
+              {completed.map((name) => (
+                <b key={name}>{name}</b>
+              ))}
+            </dd>
           </div>
           <div data-rv>
             <dt>Being built</dt>
-            <dd>Swaminarayan City, 100+ acres</dd>
+            <dd>
+              {beingBuilt.map((name) => (
+                <b key={name}>{name}</b>
+              ))}
+            </dd>
           </div>
           <div data-rv>
             <dt>Awards</dt>

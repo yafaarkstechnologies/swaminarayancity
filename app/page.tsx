@@ -32,13 +32,13 @@ export default function HomePage() {
           ]}
           line="Swaminarayan Group has been building homes in Kalyan–Dombivli since 2006. More than 3,600 families live in our homes today."
           facts={[
-            ["20", "Years"],
+            ["20+", "Years"],
             ["3,600+", "Families"],
             ["100+", "Acres"],
           ]}
           caption={
             <>
-              The clubhouse at Swaminarayan City. <em>Ready and open.</em>
+              Everything your family needs, <em>in one township.</em>
             </>
           }
           cta={{ href: "/contact", label: "Book a site visit" }}
@@ -55,10 +55,9 @@ export default function HomePage() {
 
       <Numbers
         items={[
-          { to: 20, label: "Years of building in Kalyan–Dombivli" },
+          { to: 20, suffix: "+", label: "Years building homes" },
           { to: 3600, suffix: "+", label: "Families living in our homes" },
           { to: 100, suffix: "+", label: "Acres at Swaminarayan City" },
-          { to: 6, label: "Phases registered with MahaRERA" },
         ]}
       />
 

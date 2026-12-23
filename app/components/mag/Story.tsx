@@ -53,7 +53,7 @@ export function Intro({ children }: { children?: ReactNode }) {
   return (
     <section className="itr tn" data-tone="ivory" data-ground="light" aria-label="About Swaminarayan Group">
       <p className="itr-say" data-rv>
-        We build homes <Chip id="182100" /> families are proud of, a clubhouse <Chip id="182526" /> for everyone, a cinema{" "}
+        We build homes <Chip id="182100" /> families are proud of, a clubhouse <Chip id="182526" /> for everyone, a mini theatre{" "}
         <Chip id="162750" /> close to home, and a river <Chip id="175613" /> you can see from your window.
       </p>
       {children && <div className="itr-foot">{children}</div>}
@@ -338,15 +338,15 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-/** The group in four numbers, on the blue of the Swaminarayan City logo. */
+/** The group in three numbers, on the blue of the Swaminarayan City logo. */
 export function Numbers({ items }: { items: { to: number; suffix?: string; label: string }[] }) {
   return (
     <section className="nms tn" data-tone="blue" data-ground="dark" aria-labelledby="nms-title">
       <i className="nms-sun" aria-hidden="true" />
       <h2 id="nms-title">
-        20 years of building
+        20+ years
         <br />
-        <em>in Kalyan–Dombivli.</em>
+        <em>legacy.</em>
       </h2>
       <dl>
         {items.map((item) => (
